@@ -1,0 +1,1096 @@
+<style>
+  .gv svg { width: 100%; height: auto; max-height: 520px; }
+  .now img { width: 100%; max-width: 760px; border: 1px solid #ddd; border-radius: 6px; }
+</style>
+<h2>Quale disposizione automatica preferisci?</h2>
+<p class="subtitle">Gli stessi due laboratori di <code>configs/</code>, disposti da Graphviz in tre modi.
+Verde = router, bianco = host, arancione = LAN. I colori e le forme qui sono solo indicativi:
+nell'editor resterebbero quelli di oggi. Clicca l'opzione che ti piace di più.</p>
+
+<div class="section now">
+  <p class="label">Oggi (per confronto): dos_lab con la disposizione attuale, a righe. È la cartella generata in labs/, un po' più vecchia del YAML (ha wireshark e la LAN dmz_servers)</p>
+  <img src="/files/current-layout.png" alt="dos_lab con la disposizione attuale">
+</div>
+
+<div class="options">
+  <div class="option" data-choice="dot" onclick="toggleSelect(this)" style="display:block">
+    <div style="display:flex;gap:12px;align-items:baseline">
+      <div class="letter">A</div>
+      <div class="content"><h3>Gerarchica (dot)</h3><p>Ad albero: il router più collegato in alto, poi gli altri router, le LAN e gli host in basso. Ordinata e prevedibile, si legge dall'alto in basso; i collegamenti tra router possono incrociarsi.</p></div>
+    </div>
+    <div class="split" style="margin-top:10px">
+      <div class="mockup"><div class="mockup-header">dos_lab (18 nodi)</div>
+        <div class="mockup-body gv"><svg width="801pt" height="326pt"
+ viewBox="0.00 0.00 800.80 325.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 311.4)">
+<title>lab</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-311.4 786.4,-311.4 786.4,14.4 -14.4,14.4"/>
+<!-- n:r1&#45;&gt;n:r3 -->
+<g id="edge18" class="edge">
+<title>n:r1&#45;&gt;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M292.88,-203.61C303.34,-178.12 327.83,-118.47 338.21,-93.17"/>
+</g>
+<!-- n:r1&#45;&gt;l:lan_a -->
+<g id="edge5" class="edge">
+<title>n:r1&#45;&gt;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M269.59,-203.7C250.03,-191.17 219.43,-171.56 200.89,-159.68"/>
+</g>
+<!-- n:r2&#45;&gt;n:r1 -->
+<g id="edge17" class="edge">
+<title>n:r2&#45;&gt;n:r1</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M379.41,-271.85C359.12,-259.79 327.61,-241.05 307.39,-229.03"/>
+</g>
+<!-- n:r2&#45;&gt;n:r4 -->
+<g id="edge19" class="edge">
+<title>n:r2&#45;&gt;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M393.28,-271.7C387.45,-259.69 378.48,-241.17 372.67,-229.2"/>
+</g>
+<!-- n:r2&#45;&gt;n:core -->
+<g id="edge20" class="edge">
+<title>n:r2&#45;&gt;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M401.66,-271.61C407.37,-246.12 420.72,-186.47 426.39,-161.17"/>
+</g>
+<!-- n:r2&#45;&gt;l:lan_b -->
+<g id="edge10" class="edge">
+<title>n:r2&#45;&gt;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M426.34,-273.9C462.08,-261.35 524.32,-239.5 559.94,-227"/>
+</g>
+<!-- n:r4&#45;&gt;n:r3 -->
+<g id="edge21" class="edge">
+<title>n:r4&#45;&gt;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M364.87,-203.61C360.3,-178.12 349.62,-118.47 345.09,-93.17"/>
+</g>
+<!-- n:r4&#45;&gt;n:core -->
+<g id="edge23" class="edge">
+<title>n:r4&#45;&gt;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M378.08,-203.7C389.37,-191.69 406.76,-173.17 418.01,-161.2"/>
+</g>
+<!-- n:core&#45;&gt;n:server -->
+<g id="edge16" class="edge">
+<title>n:core&#45;&gt;n:server</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M446.88,-135.7C465.08,-123.69 493.13,-105.17 511.28,-93.2"/>
+</g>
+<!-- n:core&#45;&gt;n:r3 -->
+<g id="edge22" class="edge">
+<title>n:core&#45;&gt;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M413.62,-135.7C397.97,-123.69 373.85,-105.17 358.24,-93.2"/>
+</g>
+<!-- n:core&#45;&gt;l:lan_attackers -->
+<g id="edge15" class="edge">
+<title>n:core&#45;&gt;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M430.25,-135.7C431.57,-123.24 433.64,-103.79 434.9,-91.89"/>
+</g>
+<!-- l:lan_a&#45;&gt;n:pc_a1 -->
+<g id="edge1" class="edge">
+<title>l:lan_a&#45;&gt;n:pc_a1</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M185,-137.48C185,-125.65 185,-106 185,-93.41"/>
+</g>
+<!-- l:lan_a&#45;&gt;n:pc_a2 -->
+<g id="edge2" class="edge">
+<title>l:lan_a&#45;&gt;n:pc_a2</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M197,-137.48C211.24,-125.58 234.96,-105.76 250.02,-93.18"/>
+</g>
+<!-- l:lan_a&#45;&gt;n:pc_a3 -->
+<g id="edge3" class="edge">
+<title>l:lan_a&#45;&gt;n:pc_a3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M161,-137.48C132.26,-125.47 84.22,-105.4 54.14,-92.84"/>
+</g>
+<!-- l:lan_a&#45;&gt;n:pc_a4 -->
+<g id="edge4" class="edge">
+<title>l:lan_a&#45;&gt;n:pc_a4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M173,-137.48C158.76,-125.58 135.04,-105.76 119.98,-93.18"/>
+</g>
+<!-- l:lan_b&#45;&gt;n:pc_b1 -->
+<g id="edge6" class="edge">
+<title>l:lan_b&#45;&gt;n:pc_b1</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M575,-205.48C560.76,-193.58 537.04,-173.76 521.98,-161.18"/>
+</g>
+<!-- l:lan_b&#45;&gt;n:pc_b2 -->
+<g id="edge7" class="edge">
+<title>l:lan_b&#45;&gt;n:pc_b2</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M587,-205.48C587,-193.65 587,-174 587,-161.41"/>
+</g>
+<!-- l:lan_b&#45;&gt;n:pc_b3 -->
+<g id="edge8" class="edge">
+<title>l:lan_b&#45;&gt;n:pc_b3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M599,-205.48C613.24,-193.58 636.96,-173.76 652.02,-161.18"/>
+</g>
+<!-- l:lan_b&#45;&gt;n:pc_b4 -->
+<g id="edge9" class="edge">
+<title>l:lan_b&#45;&gt;n:pc_b4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M611,-205.48C639.74,-193.47 687.78,-173.4 717.86,-160.84"/>
+</g>
+<!-- l:lan_attackers&#45;&gt;n:attacker -->
+<g id="edge11" class="edge">
+<title>l:lan_attackers&#45;&gt;n:attacker</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M415.19,-69.48C390.49,-57.58 349.36,-37.76 323.24,-25.18"/>
+</g>
+<!-- l:lan_attackers&#45;&gt;n:zombie_1 -->
+<g id="edge12" class="edge">
+<title>l:lan_attackers&#45;&gt;n:zombie_1</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M428.86,-69.48C420.44,-57.65 406.45,-38 397.48,-25.41"/>
+</g>
+<!-- l:lan_attackers&#45;&gt;n:zombie_2 -->
+<g id="edge13" class="edge">
+<title>l:lan_attackers&#45;&gt;n:zombie_2</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M442.99,-69.48C451.23,-57.65 464.92,-38 473.7,-25.41"/>
+</g>
+<!-- l:lan_attackers&#45;&gt;n:zombie_3 -->
+<g id="edge14" class="edge">
+<title>l:lan_attackers&#45;&gt;n:zombie_3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M457.11,-69.48C482.17,-57.58 523.9,-37.76 550.4,-25.18"/>
+</g>
+<!-- n:pc_a1 -->
+<g id="node1" class="node">
+<title>n:pc_a1</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="212,-93 158,-93 158,-68 212,-68 212,-93"/>
+<text text-anchor="middle" x="185" y="-77.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a1</text>
+</g>
+<!-- n:pc_a2 -->
+<g id="node2" class="node">
+<title>n:pc_a2</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="291,-93 237,-93 237,-68 291,-68 291,-93"/>
+<text text-anchor="middle" x="264" y="-77.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a2</text>
+</g>
+<!-- n:pc_a3 -->
+<g id="node3" class="node">
+<title>n:pc_a3</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="54,-93 0,-93 0,-68 54,-68 54,-93"/>
+<text text-anchor="middle" x="27" y="-77.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a3</text>
+</g>
+<!-- n:pc_a4 -->
+<g id="node4" class="node">
+<title>n:pc_a4</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="133,-93 79,-93 79,-68 133,-68 133,-93"/>
+<text text-anchor="middle" x="106" y="-77.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a4</text>
+</g>
+<!-- n:pc_b1 -->
+<g id="node5" class="node">
+<title>n:pc_b1</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="535,-161 481,-161 481,-136 535,-136 535,-161"/>
+<text text-anchor="middle" x="508" y="-145.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b1</text>
+</g>
+<!-- n:pc_b2 -->
+<g id="node6" class="node">
+<title>n:pc_b2</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="614,-161 560,-161 560,-136 614,-136 614,-161"/>
+<text text-anchor="middle" x="587" y="-145.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b2</text>
+</g>
+<!-- n:pc_b3 -->
+<g id="node7" class="node">
+<title>n:pc_b3</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="693,-161 639,-161 639,-136 693,-136 693,-161"/>
+<text text-anchor="middle" x="666" y="-145.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b3</text>
+</g>
+<!-- n:pc_b4 -->
+<g id="node8" class="node">
+<title>n:pc_b4</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="772,-161 718,-161 718,-136 772,-136 772,-161"/>
+<text text-anchor="middle" x="745" y="-145.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b4</text>
+</g>
+<!-- n:attacker -->
+<g id="node9" class="node">
+<title>n:attacker</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="330,-25 268,-25 268,0 330,0 330,-25"/>
+<text text-anchor="middle" x="299" y="-9.7" font-family="Helvetica,sans-Serif" font-size="11.00">attacker</text>
+</g>
+<!-- n:zombie_1 -->
+<g id="node10" class="node">
+<title>n:zombie_1</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="423,-25 355,-25 355,0 423,0 423,-25"/>
+<text text-anchor="middle" x="389" y="-9.7" font-family="Helvetica,sans-Serif" font-size="11.00">zombie_1</text>
+</g>
+<!-- n:zombie_2 -->
+<g id="node11" class="node">
+<title>n:zombie_2</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="516,-25 448,-25 448,0 516,0 516,-25"/>
+<text text-anchor="middle" x="482" y="-9.7" font-family="Helvetica,sans-Serif" font-size="11.00">zombie_2</text>
+</g>
+<!-- n:zombie_3 -->
+<g id="node12" class="node">
+<title>n:zombie_3</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="609,-25 541,-25 541,0 609,0 609,-25"/>
+<text text-anchor="middle" x="575" y="-9.7" font-family="Helvetica,sans-Serif" font-size="11.00">zombie_3</text>
+</g>
+<!-- n:server -->
+<g id="node13" class="node">
+<title>n:server</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="556,-93 502,-93 502,-68 556,-68 556,-93"/>
+<text text-anchor="middle" x="529" y="-77.7" font-family="Helvetica,sans-Serif" font-size="11.00">server</text>
+</g>
+<!-- n:r1 -->
+<g id="node14" class="node">
+<title>n:r1</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M306.67,-229C306.67,-229 269.33,-229 269.33,-229 265.17,-229 261,-224.83 261,-220.67 261,-220.67 261,-212.33 261,-212.33 261,-208.17 265.17,-204 269.33,-204 269.33,-204 306.67,-204 306.67,-204 310.83,-204 315,-208.17 315,-212.33 315,-212.33 315,-220.67 315,-220.67 315,-224.83 310.83,-229 306.67,-229"/>
+<text text-anchor="middle" x="288" y="-213.7" font-family="Helvetica,sans-Serif" font-size="11.00">r1</text>
+</g>
+<!-- n:r2 -->
+<g id="node15" class="node">
+<title>n:r2</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M417.67,-297C417.67,-297 380.33,-297 380.33,-297 376.17,-297 372,-292.83 372,-288.67 372,-288.67 372,-280.33 372,-280.33 372,-276.17 376.17,-272 380.33,-272 380.33,-272 417.67,-272 417.67,-272 421.83,-272 426,-276.17 426,-280.33 426,-280.33 426,-288.67 426,-288.67 426,-292.83 421.83,-297 417.67,-297"/>
+<text text-anchor="middle" x="399" y="-281.7" font-family="Helvetica,sans-Serif" font-size="11.00">r2</text>
+</g>
+<!-- n:r3 -->
+<g id="node16" class="node">
+<title>n:r3</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M361.67,-93C361.67,-93 324.33,-93 324.33,-93 320.17,-93 316,-88.83 316,-84.67 316,-84.67 316,-76.33 316,-76.33 316,-72.17 320.17,-68 324.33,-68 324.33,-68 361.67,-68 361.67,-68 365.83,-68 370,-72.17 370,-76.33 370,-76.33 370,-84.67 370,-84.67 370,-88.83 365.83,-93 361.67,-93"/>
+<text text-anchor="middle" x="343" y="-77.7" font-family="Helvetica,sans-Serif" font-size="11.00">r3</text>
+</g>
+<!-- n:r4 -->
+<g id="node17" class="node">
+<title>n:r4</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M385.67,-229C385.67,-229 348.33,-229 348.33,-229 344.17,-229 340,-224.83 340,-220.67 340,-220.67 340,-212.33 340,-212.33 340,-208.17 344.17,-204 348.33,-204 348.33,-204 385.67,-204 385.67,-204 389.83,-204 394,-208.17 394,-212.33 394,-212.33 394,-220.67 394,-220.67 394,-224.83 389.83,-229 385.67,-229"/>
+<text text-anchor="middle" x="367" y="-213.7" font-family="Helvetica,sans-Serif" font-size="11.00">r4</text>
+</g>
+<!-- n:core -->
+<g id="node18" class="node">
+<title>n:core</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M447.67,-161C447.67,-161 410.33,-161 410.33,-161 406.17,-161 402,-156.83 402,-152.67 402,-152.67 402,-144.33 402,-144.33 402,-140.17 406.17,-136 410.33,-136 410.33,-136 447.67,-136 447.67,-136 451.83,-136 456,-140.17 456,-144.33 456,-144.33 456,-152.67 456,-152.67 456,-156.83 451.83,-161 447.67,-161"/>
+<text text-anchor="middle" x="429" y="-145.7" font-family="Helvetica,sans-Serif" font-size="11.00">core</text>
+</g>
+<!-- l:lan_a -->
+<g id="node19" class="node">
+<title>l:lan_a</title>
+<path fill="#b8792a" stroke="#b8792a" d="M204.67,-159.5C204.67,-159.5 165.33,-159.5 165.33,-159.5 161.67,-159.5 158,-155.83 158,-152.17 158,-152.17 158,-144.83 158,-144.83 158,-141.17 161.67,-137.5 165.33,-137.5 165.33,-137.5 204.67,-137.5 204.67,-137.5 208.33,-137.5 212,-141.17 212,-144.83 212,-144.83 212,-152.17 212,-152.17 212,-155.83 208.33,-159.5 204.67,-159.5"/>
+<text text-anchor="middle" x="185" y="-146" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">lan_a</text>
+</g>
+<!-- l:lan_b -->
+<g id="node20" class="node">
+<title>l:lan_b</title>
+<path fill="#b8792a" stroke="#b8792a" d="M606.67,-227.5C606.67,-227.5 567.33,-227.5 567.33,-227.5 563.67,-227.5 560,-223.83 560,-220.17 560,-220.17 560,-212.83 560,-212.83 560,-209.17 563.67,-205.5 567.33,-205.5 567.33,-205.5 606.67,-205.5 606.67,-205.5 610.33,-205.5 614,-209.17 614,-212.83 614,-212.83 614,-220.17 614,-220.17 614,-223.83 610.33,-227.5 606.67,-227.5"/>
+<text text-anchor="middle" x="587" y="-214" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">lan_b</text>
+</g>
+<!-- l:lan_attackers -->
+<g id="node21" class="node">
+<title>l:lan_attackers</title>
+<path fill="#b8792a" stroke="#b8792a" d="M469.67,-91.5C469.67,-91.5 402.33,-91.5 402.33,-91.5 398.67,-91.5 395,-87.83 395,-84.17 395,-84.17 395,-76.83 395,-76.83 395,-73.17 398.67,-69.5 402.33,-69.5 402.33,-69.5 469.67,-69.5 469.67,-69.5 473.33,-69.5 477,-73.17 477,-76.83 477,-76.83 477,-84.17 477,-84.17 477,-87.83 473.33,-91.5 469.67,-91.5"/>
+<text text-anchor="middle" x="436" y="-78" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">lan_attackers</text>
+</g>
+</g>
+</svg>
+</div></div>
+      <div class="mockup"><div class="mockup-header">multi_AS (8 nodi, 3 AS)</div>
+        <div class="mockup-body gv"><svg width="285pt" height="326pt"
+ viewBox="0.00 0.00 284.80 325.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 311.4)">
+<title>lab</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-311.4 270.4,-311.4 270.4,14.4 -14.4,14.4"/>
+<!-- n:r1&#45;&gt;n:pc_a -->
+<g id="edge1" class="edge">
+<title>n:r1&#45;&gt;n:pc_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M102.25,-203.7C98.42,-191.69 92.53,-173.17 88.72,-161.2"/>
+</g>
+<!-- n:r1&#45;&gt;n:r3 -->
+<g id="edge6" class="edge">
+<title>n:r1&#45;&gt;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M116.37,-203.7C126.93,-191.69 143.2,-173.17 153.72,-161.2"/>
+</g>
+<!-- n:r2&#45;&gt;n:pc_b -->
+<g id="edge2" class="edge">
+<title>n:r2&#45;&gt;n:pc_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M118.41,-271.85C98.12,-259.79 66.61,-241.05 46.39,-229.03"/>
+</g>
+<!-- n:r2&#45;&gt;n:r1 -->
+<g id="edge5" class="edge">
+<title>n:r2&#45;&gt;n:r1</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M132.28,-271.7C126.45,-259.69 117.48,-241.17 111.67,-229.2"/>
+</g>
+<!-- n:r2&#45;&gt;n:r3 -->
+<g id="edge7" class="edge">
+<title>n:r2&#45;&gt;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M140.31,-271.61C145.25,-246.12 156.83,-186.47 161.73,-161.17"/>
+</g>
+<!-- n:r2&#45;&gt;n:r4 -->
+<g id="edge8" class="edge">
+<title>n:r2&#45;&gt;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M145.4,-271.99C152.3,-261.08 162.76,-244.16 171,-229 187.05,-199.49 191.59,-192.22 204,-161 213.4,-137.34 221.69,-108.63 225.96,-93.01"/>
+</g>
+<!-- n:r3&#45;&gt;n:pc_c -->
+<g id="edge3" class="edge">
+<title>n:r3&#45;&gt;n:pc_c</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M161.5,-135.7C158.95,-123.69 155.02,-105.17 152.48,-93.2"/>
+</g>
+<!-- n:r3&#45;&gt;n:r4 -->
+<g id="edge9" class="edge">
+<title>n:r3&#45;&gt;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M175.62,-135.7C187.45,-123.69 205.69,-105.17 217.48,-93.2"/>
+</g>
+<!-- n:r4&#45;&gt;n:pc_d -->
+<g id="edge4" class="edge">
+<title>n:r4&#45;&gt;n:pc_d</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M229,-67.7C229,-55.69 229,-37.17 229,-25.2"/>
+</g>
+<!-- n:pc_a -->
+<g id="node1" class="node">
+<title>n:pc_a</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="112,-161 58,-161 58,-136 112,-136 112,-161"/>
+<text text-anchor="middle" x="85" y="-145.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a</text>
+</g>
+<!-- n:pc_b -->
+<g id="node2" class="node">
+<title>n:pc_b</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="54,-229 0,-229 0,-204 54,-204 54,-229"/>
+<text text-anchor="middle" x="27" y="-213.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b</text>
+</g>
+<!-- n:pc_c -->
+<g id="node3" class="node">
+<title>n:pc_c</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="177,-93 123,-93 123,-68 177,-68 177,-93"/>
+<text text-anchor="middle" x="150" y="-77.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_c</text>
+</g>
+<!-- n:pc_d -->
+<g id="node4" class="node">
+<title>n:pc_d</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="256,-25 202,-25 202,0 256,0 256,-25"/>
+<text text-anchor="middle" x="229" y="-9.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_d</text>
+</g>
+<!-- n:r1 -->
+<g id="node5" class="node">
+<title>n:r1</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M124.67,-229C124.67,-229 87.33,-229 87.33,-229 83.17,-229 79,-224.83 79,-220.67 79,-220.67 79,-212.33 79,-212.33 79,-208.17 83.17,-204 87.33,-204 87.33,-204 124.67,-204 124.67,-204 128.83,-204 133,-208.17 133,-212.33 133,-212.33 133,-220.67 133,-220.67 133,-224.83 128.83,-229 124.67,-229"/>
+<text text-anchor="middle" x="106" y="-213.7" font-family="Helvetica,sans-Serif" font-size="11.00">r1</text>
+</g>
+<!-- n:r2 -->
+<g id="node6" class="node">
+<title>n:r2</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M156.67,-297C156.67,-297 119.33,-297 119.33,-297 115.17,-297 111,-292.83 111,-288.67 111,-288.67 111,-280.33 111,-280.33 111,-276.17 115.17,-272 119.33,-272 119.33,-272 156.67,-272 156.67,-272 160.83,-272 165,-276.17 165,-280.33 165,-280.33 165,-288.67 165,-288.67 165,-292.83 160.83,-297 156.67,-297"/>
+<text text-anchor="middle" x="138" y="-281.7" font-family="Helvetica,sans-Serif" font-size="11.00">r2</text>
+</g>
+<!-- n:r3 -->
+<g id="node7" class="node">
+<title>n:r3</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M182.67,-161C182.67,-161 145.33,-161 145.33,-161 141.17,-161 137,-156.83 137,-152.67 137,-152.67 137,-144.33 137,-144.33 137,-140.17 141.17,-136 145.33,-136 145.33,-136 182.67,-136 182.67,-136 186.83,-136 191,-140.17 191,-144.33 191,-144.33 191,-152.67 191,-152.67 191,-156.83 186.83,-161 182.67,-161"/>
+<text text-anchor="middle" x="164" y="-145.7" font-family="Helvetica,sans-Serif" font-size="11.00">r3</text>
+</g>
+<!-- n:r4 -->
+<g id="node8" class="node">
+<title>n:r4</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M247.67,-93C247.67,-93 210.33,-93 210.33,-93 206.17,-93 202,-88.83 202,-84.67 202,-84.67 202,-76.33 202,-76.33 202,-72.17 206.17,-68 210.33,-68 210.33,-68 247.67,-68 247.67,-68 251.83,-68 256,-72.17 256,-76.33 256,-76.33 256,-84.67 256,-84.67 256,-88.83 251.83,-93 247.67,-93"/>
+<text text-anchor="middle" x="229" y="-77.7" font-family="Helvetica,sans-Serif" font-size="11.00">r4</text>
+</g>
+</g>
+</svg>
+</div></div>
+    </div>
+  </div>
+  <div class="option" data-choice="neato" onclick="toggleSelect(this)" style="display:block">
+    <div style="display:flex;gap:12px;align-items:baseline">
+      <div class="letter">B</div>
+      <div class="content"><h3>A molle (neato)</h3><p>Gli elementi collegati si attraggono, gli altri si respingono: ogni LAN diventa una stella con i suoi host intorno e il nucleo dei router sta al centro. Somiglia a come si disegna una rete a mano.</p></div>
+    </div>
+    <div class="split" style="margin-top:10px">
+      <div class="mockup"><div class="mockup-header">dos_lab (18 nodi)</div>
+        <div class="mockup-body gv"><svg width="664pt" height="692pt"
+ viewBox="0.00 0.00 663.65 692.37" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 677.97)">
+<title>lab</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-677.97 649.25,-677.97 649.25,14.4 -14.4,14.4"/>
+<!-- n:pc_a1&#45;&#45;l:lan_a -->
+<g id="edge1" class="edge">
+<title>n:pc_a1&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M54.18,-554.39C73.11,-549.65 98.26,-543.35 117.16,-538.61"/>
+</g>
+<!-- n:pc_a2&#45;&#45;l:lan_a -->
+<g id="edge2" class="edge">
+<title>n:pc_a2&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M181.11,-638.31C172.99,-614.88 155.82,-565.37 148.1,-543.11"/>
+</g>
+<!-- n:pc_a3&#45;&#45;l:lan_a -->
+<g id="edge3" class="edge">
+<title>n:pc_a3&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M55.63,-481.62C75.82,-493.07 105.37,-509.83 124.69,-520.78"/>
+</g>
+<!-- n:pc_a4&#45;&#45;l:lan_a -->
+<g id="edge4" class="edge">
+<title>n:pc_a4&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M99.25,-628.68C109.25,-607.13 129.53,-563.44 139.04,-542.93"/>
+</g>
+<!-- n:pc_b1&#45;&#45;l:lan_b -->
+<g id="edge6" class="edge">
+<title>n:pc_b1&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M580.72,-477.18C560.81,-473.96 533.88,-469.6 514,-466.39"/>
+</g>
+<!-- n:pc_b2&#45;&#45;l:lan_b -->
+<g id="edge7" class="edge">
+<title>n:pc_b2&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M547.45,-549.55C533.76,-529.74 507.55,-491.82 494.6,-473.07"/>
+</g>
+<!-- n:pc_b3&#45;&#45;l:lan_b -->
+<g id="edge8" class="edge">
+<title>n:pc_b3&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M471.99,-569.91C475.3,-546.05 482.32,-495.48 485.42,-473.09"/>
+</g>
+<!-- n:pc_b4&#45;&#45;l:lan_b -->
+<g id="edge9" class="edge">
+<title>n:pc_b4&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M573.14,-407.98C553.44,-420.33 523.61,-439.04 504.72,-450.88"/>
+</g>
+<!-- n:attacker&#45;&#45;l:lan_attackers -->
+<g id="edge11" class="edge">
+<title>n:attacker&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M263.84,-40.44C277.03,-60 302.22,-97.37 314.84,-116.09"/>
+</g>
+<!-- n:zombie_1&#45;&#45;l:lan_attackers -->
+<g id="edge12" class="edge">
+<title>n:zombie_1&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M413.39,-74.05C392.64,-86.21 361.44,-104.5 341.51,-116.18"/>
+</g>
+<!-- n:zombie_2&#45;&#45;l:lan_attackers -->
+<g id="edge13" class="edge">
+<title>n:zombie_2&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M352.71,-25.23C346,-47.89 332.08,-94.86 325.73,-116.28"/>
+</g>
+<!-- n:zombie_3&#45;&#45;l:lan_attackers -->
+<g id="edge14" class="edge">
+<title>n:zombie_3&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M232.89,-106.26C247.91,-109.8 265.67,-113.99 281.4,-117.69"/>
+</g>
+<!-- n:server&#45;&#45;n:core -->
+<g id="edge16" class="edge">
+<title>n:server&#45;&#45;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M435.93,-227.35C417.85,-232.91 394.16,-240.19 376.04,-245.76"/>
+</g>
+<!-- n:r1&#45;&#45;n:r2 -->
+<g id="edge17" class="edge">
+<title>n:r1&#45;&#45;n:r2</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M272.78,-440.2C293.76,-431.58 322.66,-419.71 343.63,-411.1"/>
+</g>
+<!-- n:r1&#45;&#45;n:r3 -->
+<g id="edge18" class="edge">
+<title>n:r1&#45;&#45;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M244.96,-438.76C243.64,-414.52 240.77,-361.62 239.46,-337.42"/>
+</g>
+<!-- n:r1&#45;&#45;l:lan_a -->
+<g id="edge5" class="edge">
+<title>n:r1&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M229.79,-463.93C210.17,-479.49 177.07,-505.76 158.3,-520.65"/>
+</g>
+<!-- n:r2&#45;&#45;n:r4 -->
+<g id="edge19" class="edge">
+<title>n:r2&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M364.81,-387.18C358.58,-373.7 348.83,-352.6 342.63,-339.17"/>
+</g>
+<!-- n:r2&#45;&#45;n:core -->
+<g id="edge20" class="edge">
+<title>n:r2&#45;&#45;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M371.25,-387.45C371.74,-370.1 371.8,-337.82 366.99,-310.83 364.23,-295.36 358.32,-278.28 353.98,-266.95"/>
+</g>
+<!-- n:r2&#45;&#45;l:lan_b -->
+<g id="edge10" class="edge">
+<title>n:r2&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M394.24,-412.53C415.34,-423.79 445.99,-440.15 466.2,-450.93"/>
+</g>
+<!-- n:r3&#45;&#45;n:r4 -->
+<g id="edge21" class="edge">
+<title>n:r3&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M265.82,-325.33C279.42,-325.56 295.86,-325.84 309.49,-326.07"/>
+</g>
+<!-- n:r3&#45;&#45;n:core -->
+<g id="edge22" class="edge">
+<title>n:r3&#45;&#45;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M258.44,-312.23C278.46,-299.36 309.31,-279.52 329.27,-266.68"/>
+</g>
+<!-- n:r4&#45;&#45;n:core -->
+<g id="edge23" class="edge">
+<title>n:r4&#45;&#45;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M338.87,-313.92C341.04,-300.8 344.43,-280.35 346.62,-267.1"/>
+</g>
+<!-- n:core&#45;&#45;l:lan_attackers -->
+<g id="edge15" class="edge">
+<title>n:core&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M346.14,-241.53C340.99,-216.72 329.63,-162 324.75,-138.47"/>
+</g>
+<!-- n:pc_a1 -->
+<g id="node1" class="node">
+<title>n:pc_a1</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="54,-573.69 0,-573.69 0,-548.69 54,-548.69 54,-573.69"/>
+<text text-anchor="middle" x="27" y="-558.39" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a1</text>
+</g>
+<!-- n:pc_a2 -->
+<g id="node2" class="node">
+<title>n:pc_a2</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="212.54,-663.57 158.54,-663.57 158.54,-638.57 212.54,-638.57 212.54,-663.57"/>
+<text text-anchor="middle" x="185.54" y="-648.27" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a2</text>
+</g>
+<!-- n:pc_a3 -->
+<g id="node3" class="node">
+<title>n:pc_a3</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="60.5,-481.57 6.5,-481.57 6.5,-456.57 60.5,-456.57 60.5,-481.57"/>
+<text text-anchor="middle" x="33.5" y="-466.27" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a3</text>
+</g>
+<!-- n:pc_a4 -->
+<g id="node4" class="node">
+<title>n:pc_a4</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="120.43,-653.73 66.43,-653.73 66.43,-628.73 120.43,-628.73 120.43,-653.73"/>
+<text text-anchor="middle" x="93.43" y="-638.43" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a4</text>
+</g>
+<!-- n:pc_b1 -->
+<g id="node5" class="node">
+<title>n:pc_b1</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="634.85,-494.06 580.85,-494.06 580.85,-469.06 634.85,-469.06 634.85,-494.06"/>
+<text text-anchor="middle" x="607.85" y="-478.76" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b1</text>
+</g>
+<!-- n:pc_b2 -->
+<g id="node6" class="node">
+<title>n:pc_b2</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="583.22,-574.74 529.22,-574.74 529.22,-549.74 583.22,-549.74 583.22,-574.74"/>
+<text text-anchor="middle" x="556.22" y="-559.44" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b2</text>
+</g>
+<!-- n:pc_b3 -->
+<g id="node7" class="node">
+<title>n:pc_b3</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="497.2,-595.34 443.2,-595.34 443.2,-570.34 497.2,-570.34 497.2,-595.34"/>
+<text text-anchor="middle" x="470.2" y="-580.04" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b3</text>
+</g>
+<!-- n:pc_b4 -->
+<g id="node8" class="node">
+<title>n:pc_b4</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="620.11,-407.97 566.11,-407.97 566.11,-382.97 620.11,-382.97 620.11,-407.97"/>
+<text text-anchor="middle" x="593.11" y="-392.67" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b4</text>
+</g>
+<!-- n:attacker -->
+<g id="node9" class="node">
+<title>n:attacker</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="286.35,-40.33 224.35,-40.33 224.35,-15.33 286.35,-15.33 286.35,-40.33"/>
+<text text-anchor="middle" x="255.35" y="-25.03" font-family="Helvetica,sans-Serif" font-size="11.00">attacker</text>
+</g>
+<!-- n:zombie_1 -->
+<g id="node10" class="node">
+<title>n:zombie_1</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="468.79,-74 400.79,-74 400.79,-49 468.79,-49 468.79,-74"/>
+<text text-anchor="middle" x="434.79" y="-58.7" font-family="Helvetica,sans-Serif" font-size="11.00">zombie_1</text>
+</g>
+<!-- n:zombie_2 -->
+<g id="node11" class="node">
+<title>n:zombie_2</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="390.49,-25 322.49,-25 322.49,0 390.49,0 390.49,-25"/>
+<text text-anchor="middle" x="356.49" y="-9.7" font-family="Helvetica,sans-Serif" font-size="11.00">zombie_2</text>
+</g>
+<!-- n:zombie_3 -->
+<g id="node12" class="node">
+<title>n:zombie_3</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="232.77,-110.72 164.77,-110.72 164.77,-85.72 232.77,-85.72 232.77,-110.72"/>
+<text text-anchor="middle" x="198.77" y="-95.42" font-family="Helvetica,sans-Serif" font-size="11.00">zombie_3</text>
+</g>
+<!-- n:server -->
+<g id="node13" class="node">
+<title>n:server</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="490.01,-231.53 436.01,-231.53 436.01,-206.53 490.01,-206.53 490.01,-231.53"/>
+<text text-anchor="middle" x="463.01" y="-216.23" font-family="Helvetica,sans-Serif" font-size="11.00">server</text>
+</g>
+<!-- n:r1 -->
+<g id="node14" class="node">
+<title>n:r1</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M264.31,-463.85C264.31,-463.85 226.97,-463.85 226.97,-463.85 222.81,-463.85 218.64,-459.68 218.64,-455.52 218.64,-455.52 218.64,-447.18 218.64,-447.18 218.64,-443.02 222.81,-438.85 226.97,-438.85 226.97,-438.85 264.31,-438.85 264.31,-438.85 268.47,-438.85 272.64,-443.02 272.64,-447.18 272.64,-447.18 272.64,-455.52 272.64,-455.52 272.64,-459.68 268.47,-463.85 264.31,-463.85"/>
+<text text-anchor="middle" x="245.64" y="-448.55" font-family="Helvetica,sans-Serif" font-size="11.00">r1</text>
+</g>
+<!-- n:r2 -->
+<g id="node15" class="node">
+<title>n:r2</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M389.38,-412.47C389.38,-412.47 352.05,-412.47 352.05,-412.47 347.88,-412.47 343.72,-408.3 343.72,-404.14 343.72,-404.14 343.72,-395.8 343.72,-395.8 343.72,-391.64 347.88,-387.47 352.05,-387.47 352.05,-387.47 389.38,-387.47 389.38,-387.47 393.55,-387.47 397.72,-391.64 397.72,-395.8 397.72,-395.8 397.72,-404.14 397.72,-404.14 397.72,-408.3 393.55,-412.47 389.38,-412.47"/>
+<text text-anchor="middle" x="370.72" y="-397.17" font-family="Helvetica,sans-Serif" font-size="11.00">r2</text>
+</g>
+<!-- n:r3 -->
+<g id="node16" class="node">
+<title>n:r3</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M257.44,-337.38C257.44,-337.38 220.11,-337.38 220.11,-337.38 215.94,-337.38 211.77,-333.21 211.77,-329.05 211.77,-329.05 211.77,-320.71 211.77,-320.71 211.77,-316.55 215.94,-312.38 220.11,-312.38 220.11,-312.38 257.44,-312.38 257.44,-312.38 261.61,-312.38 265.77,-316.55 265.77,-320.71 265.77,-320.71 265.77,-329.05 265.77,-329.05 265.77,-333.21 261.61,-337.38 257.44,-337.38"/>
+<text text-anchor="middle" x="238.77" y="-322.08" font-family="Helvetica,sans-Serif" font-size="11.00">r3</text>
+</g>
+<!-- n:r4 -->
+<g id="node17" class="node">
+<title>n:r4</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M355.45,-339.03C355.45,-339.03 318.12,-339.03 318.12,-339.03 313.95,-339.03 309.79,-334.86 309.79,-330.69 309.79,-330.69 309.79,-322.36 309.79,-322.36 309.79,-318.19 313.95,-314.03 318.12,-314.03 318.12,-314.03 355.45,-314.03 355.45,-314.03 359.62,-314.03 363.79,-318.19 363.79,-322.36 363.79,-322.36 363.79,-330.69 363.79,-330.69 363.79,-334.86 359.62,-339.03 355.45,-339.03"/>
+<text text-anchor="middle" x="336.79" y="-323.73" font-family="Helvetica,sans-Serif" font-size="11.00">r4</text>
+</g>
+<!-- n:core -->
+<g id="node18" class="node">
+<title>n:core</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M367.43,-266.64C367.43,-266.64 330.09,-266.64 330.09,-266.64 325.93,-266.64 321.76,-262.48 321.76,-258.31 321.76,-258.31 321.76,-249.98 321.76,-249.98 321.76,-245.81 325.93,-241.64 330.09,-241.64 330.09,-241.64 367.43,-241.64 367.43,-241.64 371.59,-241.64 375.76,-245.81 375.76,-249.98 375.76,-249.98 375.76,-258.31 375.76,-258.31 375.76,-262.48 371.59,-266.64 367.43,-266.64"/>
+<text text-anchor="middle" x="348.76" y="-251.34" font-family="Helvetica,sans-Serif" font-size="11.00">core</text>
+</g>
+<!-- l:lan_a -->
+<g id="node19" class="node">
+<title>l:lan_a</title>
+<path fill="#b8792a" stroke="#b8792a" d="M163.86,-542.84C163.86,-542.84 124.52,-542.84 124.52,-542.84 120.86,-542.84 117.19,-539.18 117.19,-535.51 117.19,-535.51 117.19,-528.18 117.19,-528.18 117.19,-524.51 120.86,-520.84 124.52,-520.84 124.52,-520.84 163.86,-520.84 163.86,-520.84 167.52,-520.84 171.19,-524.51 171.19,-528.18 171.19,-528.18 171.19,-535.51 171.19,-535.51 171.19,-539.18 167.52,-542.84 163.86,-542.84"/>
+<text text-anchor="middle" x="144.19" y="-529.34" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">lan_a</text>
+</g>
+<!-- l:lan_b -->
+<g id="node20" class="node">
+<title>l:lan_b</title>
+<path fill="#b8792a" stroke="#b8792a" d="M506.62,-473.02C506.62,-473.02 467.29,-473.02 467.29,-473.02 463.62,-473.02 459.96,-469.35 459.96,-465.68 459.96,-465.68 459.96,-458.35 459.96,-458.35 459.96,-454.68 463.62,-451.02 467.29,-451.02 467.29,-451.02 506.62,-451.02 506.62,-451.02 510.29,-451.02 513.96,-454.68 513.96,-458.35 513.96,-458.35 513.96,-465.68 513.96,-465.68 513.96,-469.35 510.29,-473.02 506.62,-473.02"/>
+<text text-anchor="middle" x="486.96" y="-459.52" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">lan_b</text>
+</g>
+<!-- l:lan_attackers -->
+<g id="node21" class="node">
+<title>l:lan_attackers</title>
+<path fill="#b8792a" stroke="#b8792a" d="M356.11,-138.36C356.11,-138.36 288.77,-138.36 288.77,-138.36 285.11,-138.36 281.44,-134.7 281.44,-131.03 281.44,-131.03 281.44,-123.7 281.44,-123.7 281.44,-120.03 285.11,-116.36 288.77,-116.36 288.77,-116.36 356.11,-116.36 356.11,-116.36 359.77,-116.36 363.44,-120.03 363.44,-123.7 363.44,-123.7 363.44,-131.03 363.44,-131.03 363.44,-134.7 359.77,-138.36 356.11,-138.36"/>
+<text text-anchor="middle" x="322.44" y="-124.86" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">lan_attackers</text>
+</g>
+</g>
+</svg>
+</div></div>
+      <div class="mockup"><div class="mockup-header">multi_AS (8 nodi, 3 AS)</div>
+        <div class="mockup-body gv"><svg width="423pt" height="324pt"
+ viewBox="0.00 0.00 423.31 323.58" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 309.18)">
+<title>lab</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-309.18 408.91,-309.18 408.91,14.4 -14.4,14.4"/>
+<!-- n:pc_a&#45;&#45;n:r1 -->
+<g id="edge1" class="edge">
+<title>n:pc_a&#45;&#45;n:r1</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M54.4,-139.13C65.53,-139.69 78.36,-140.34 89.47,-140.91"/>
+</g>
+<!-- n:pc_b&#45;&#45;n:r2 -->
+<g id="edge2" class="edge">
+<title>n:pc_b&#45;&#45;n:r2</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M189.79,-269.41C190.88,-251.72 192.84,-220.09 193.93,-202.46"/>
+</g>
+<!-- n:pc_c&#45;&#45;n:r3 -->
+<g id="edge3" class="edge">
+<title>n:pc_c&#45;&#45;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M205.02,-25.37C203.91,-43.06 201.92,-74.68 200.8,-92.31"/>
+</g>
+<!-- n:pc_d&#45;&#45;n:r4 -->
+<g id="edge4" class="edge">
+<title>n:pc_d&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M340.17,-157.39C329.06,-156.48 316.27,-155.44 305.18,-154.54"/>
+</g>
+<!-- n:r1&#45;&#45;n:r2 -->
+<g id="edge5" class="edge">
+<title>n:r1&#45;&#45;n:r2</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M137.61,-155C148.89,-161.85 162.77,-170.29 174.02,-177.12"/>
+</g>
+<!-- n:r1&#45;&#45;n:r3 -->
+<g id="edge6" class="edge">
+<title>n:r1&#45;&#45;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M143.98,-130.1C153.28,-125.95 163.67,-121.3 172.95,-117.16"/>
+</g>
+<!-- n:r2&#45;&#45;n:r3 -->
+<g id="edge7" class="edge">
+<title>n:r2&#45;&#45;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M195.52,-176.85C196.52,-160.85 198.21,-133.69 199.21,-117.77"/>
+</g>
+<!-- n:r2&#45;&#45;n:r4 -->
+<g id="edge8" class="edge">
+<title>n:r2&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M221.99,-177.46C231.29,-173.29 241.68,-168.63 250.96,-164.46"/>
+</g>
+<!-- n:r3&#45;&#45;n:r4 -->
+<g id="edge9" class="edge">
+<title>n:r3&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M220.91,-117.73C232.19,-124.57 246.07,-132.98 257.32,-139.79"/>
+</g>
+<!-- n:pc_a -->
+<g id="node1" class="node">
+<title>n:pc_a</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="54,-150.24 0,-150.24 0,-125.24 54,-125.24 54,-150.24"/>
+<text text-anchor="middle" x="27" y="-134.94" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a</text>
+</g>
+<!-- n:pc_b -->
+<g id="node2" class="node">
+<title>n:pc_b</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="215.99,-294.78 161.99,-294.78 161.99,-269.78 215.99,-269.78 215.99,-294.78"/>
+<text text-anchor="middle" x="188.99" y="-279.48" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b</text>
+</g>
+<!-- n:pc_c -->
+<g id="node3" class="node">
+<title>n:pc_c</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="232.83,-25 178.83,-25 178.83,0 232.83,0 232.83,-25"/>
+<text text-anchor="middle" x="205.83" y="-9.7" font-family="Helvetica,sans-Serif" font-size="11.00">pc_c</text>
+</g>
+<!-- n:pc_d -->
+<g id="node4" class="node">
+<title>n:pc_d</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="394.51,-172.11 340.51,-172.11 340.51,-147.11 394.51,-147.11 394.51,-172.11"/>
+<text text-anchor="middle" x="367.51" y="-156.81" font-family="Helvetica,sans-Serif" font-size="11.00">pc_d</text>
+</g>
+<!-- n:r1 -->
+<g id="node5" class="node">
+<title>n:r1</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M135.37,-154.79C135.37,-154.79 98.04,-154.79 98.04,-154.79 93.87,-154.79 89.71,-150.62 89.71,-146.46 89.71,-146.46 89.71,-138.12 89.71,-138.12 89.71,-133.96 93.87,-129.79 98.04,-129.79 98.04,-129.79 135.37,-129.79 135.37,-129.79 139.54,-129.79 143.71,-133.96 143.71,-138.12 143.71,-138.12 143.71,-146.46 143.71,-146.46 143.71,-150.62 139.54,-154.79 135.37,-154.79"/>
+<text text-anchor="middle" x="116.71" y="-139.49" font-family="Helvetica,sans-Serif" font-size="11.00">r1</text>
+</g>
+<!-- n:r2 -->
+<g id="node6" class="node">
+<title>n:r2</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M213.38,-202.2C213.38,-202.2 176.05,-202.2 176.05,-202.2 171.88,-202.2 167.72,-198.03 167.72,-193.87 167.72,-193.87 167.72,-185.53 167.72,-185.53 167.72,-181.37 171.88,-177.2 176.05,-177.2 176.05,-177.2 213.38,-177.2 213.38,-177.2 217.55,-177.2 221.72,-181.37 221.72,-185.53 221.72,-185.53 221.72,-193.87 221.72,-193.87 221.72,-198.03 217.55,-202.2 213.38,-202.2"/>
+<text text-anchor="middle" x="194.72" y="-186.9" font-family="Helvetica,sans-Serif" font-size="11.00">r2</text>
+</g>
+<!-- n:r3 -->
+<g id="node7" class="node">
+<title>n:r3</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M218.67,-117.57C218.67,-117.57 181.33,-117.57 181.33,-117.57 177.17,-117.57 173,-113.4 173,-109.24 173,-109.24 173,-100.9 173,-100.9 173,-96.74 177.17,-92.57 181.33,-92.57 181.33,-92.57 218.67,-92.57 218.67,-92.57 222.83,-92.57 227,-96.74 227,-100.9 227,-100.9 227,-109.24 227,-109.24 227,-113.4 222.83,-117.57 218.67,-117.57"/>
+<text text-anchor="middle" x="200" y="-102.27" font-family="Helvetica,sans-Serif" font-size="11.00">r3</text>
+</g>
+<!-- n:r4 -->
+<g id="node8" class="node">
+<title>n:r4</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M296.68,-164.83C296.68,-164.83 259.34,-164.83 259.34,-164.83 255.18,-164.83 251.01,-160.66 251.01,-156.49 251.01,-156.49 251.01,-148.16 251.01,-148.16 251.01,-143.99 255.18,-139.83 259.34,-139.83 259.34,-139.83 296.68,-139.83 296.68,-139.83 300.84,-139.83 305.01,-143.99 305.01,-148.16 305.01,-148.16 305.01,-156.49 305.01,-156.49 305.01,-160.66 300.84,-164.83 296.68,-164.83"/>
+<text text-anchor="middle" x="278.01" y="-149.53" font-family="Helvetica,sans-Serif" font-size="11.00">r4</text>
+</g>
+</g>
+</svg>
+</div></div>
+    </div>
+  </div>
+  <div class="option" data-choice="fdp" onclick="toggleSelect(this)" style="display:block">
+    <div style="display:flex;gap:12px;align-items:baseline">
+      <div class="letter">C</div>
+      <div class="content"><h3>A molle, più compatta (fdp)</h3><p>Stessa idea di B con un altro algoritmo: gruppi più stretti, forma un po' diversa. La scelta tra B e C è soprattutto di gusto.</p></div>
+    </div>
+    <div class="split" style="margin-top:10px">
+      <div class="mockup"><div class="mockup-header">dos_lab (18 nodi)</div>
+        <div class="mockup-body gv"><svg width="563pt" height="858pt"
+ viewBox="0.00 0.00 562.80 857.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 843.4)">
+<title>lab</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-843.4 548.4,-843.4 548.4,14.4 -14.4,14.4"/>
+<!-- n:pc_a1&#45;&#45;l:lan_a -->
+<g id="edge1" class="edge">
+<title>n:pc_a1&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M53.58,-694.11C68.6,-688.27 87.24,-681.04 102.29,-675.2"/>
+</g>
+<!-- n:pc_a2&#45;&#45;l:lan_a -->
+<g id="edge2" class="edge">
+<title>n:pc_a2&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M247.36,-716.86C220.76,-705.06 180.64,-687.28 154.77,-675.81"/>
+</g>
+<!-- n:pc_a3&#45;&#45;l:lan_a -->
+<g id="edge3" class="edge">
+<title>n:pc_a3&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M92.35,-594.11C100.88,-610.28 115.53,-638.05 123.66,-653.47"/>
+</g>
+<!-- n:pc_a4&#45;&#45;l:lan_a -->
+<g id="edge4" class="edge">
+<title>n:pc_a4&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M123,-803.47C124.36,-774.45 127.71,-703.51 129.01,-675.89"/>
+</g>
+<!-- n:pc_b1&#45;&#45;l:lan_b -->
+<g id="edge6" class="edge">
+<title>n:pc_b1&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M297.83,-254.55C291.36,-264.51 282.42,-278.25 276.23,-287.77"/>
+</g>
+<!-- n:pc_b2&#45;&#45;l:lan_b -->
+<g id="edge7" class="edge">
+<title>n:pc_b2&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M138.32,-265.47C167.32,-272.87 213.03,-284.53 241.99,-291.92"/>
+</g>
+<!-- n:pc_b3&#45;&#45;l:lan_b -->
+<g id="edge8" class="edge">
+<title>n:pc_b3&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M164.07,-380.96C187.87,-362.34 232.09,-327.74 254.79,-309.98"/>
+</g>
+<!-- n:pc_b4&#45;&#45;l:lan_b -->
+<g id="edge9" class="edge">
+<title>n:pc_b4&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M379.01,-262.42C354.98,-270.38 320.07,-281.93 296.06,-289.88"/>
+</g>
+<!-- n:attacker&#45;&#45;l:lan_attackers -->
+<g id="edge11" class="edge">
+<title>n:attacker&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M210.06,-27.15C227.54,-54.37 267.92,-117.21 284.46,-142.95"/>
+</g>
+<!-- n:zombie_1&#45;&#45;l:lan_attackers -->
+<g id="edge12" class="edge">
+<title>n:zombie_1&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M337.49,-25.3C327.79,-52.63 304.91,-117.13 295.68,-143.12"/>
+</g>
+<!-- n:zombie_2&#45;&#45;l:lan_attackers -->
+<g id="edge13" class="edge">
+<title>n:zombie_2&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M405.93,-109.43C380.19,-119.53 344.43,-133.58 319.81,-143.24"/>
+</g>
+<!-- n:zombie_3&#45;&#45;l:lan_attackers -->
+<g id="edge14" class="edge">
+<title>n:zombie_3&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M170.35,-148.97C193.96,-150 225.49,-151.37 250.5,-152.47"/>
+</g>
+<!-- n:server&#45;&#45;n:core -->
+<g id="edge16" class="edge">
+<title>n:server&#45;&#45;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M480.38,-351.59C451.6,-349.71 406.29,-346.74 377.45,-344.85"/>
+</g>
+<!-- n:r1&#45;&#45;n:r2 -->
+<g id="edge17" class="edge">
+<title>n:r1&#45;&#45;n:r2</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M241.44,-532.6C250.65,-514.74 267.39,-482.27 276.62,-464.36"/>
+</g>
+<!-- n:r1&#45;&#45;n:r3 -->
+<g id="edge18" class="edge">
+<title>n:r1&#45;&#45;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M262.07,-537.89C279.25,-533.25 301.4,-527.27 318.61,-522.62"/>
+</g>
+<!-- n:r1&#45;&#45;l:lan_a -->
+<g id="edge5" class="edge">
+<title>n:r1&#45;&#45;l:lan_a</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M223.66,-558C202.95,-581.46 159.18,-631.04 139.5,-653.34"/>
+</g>
+<!-- n:r2&#45;&#45;n:r4 -->
+<g id="edge19" class="edge">
+<title>n:r2&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M310.19,-454.88C330.22,-457.29 357.42,-460.55 377.53,-462.97"/>
+</g>
+<!-- n:r2&#45;&#45;n:core -->
+<g id="edge20" class="edge">
+<title>n:r2&#45;&#45;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M291.14,-438.76C304.12,-417.75 329.69,-376.37 342.52,-355.6"/>
+</g>
+<!-- n:r2&#45;&#45;l:lan_b -->
+<g id="edge10" class="edge">
+<title>n:r2&#45;&#45;l:lan_b</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M282.02,-439.13C279.32,-409.91 272.62,-337.52 270.06,-309.83"/>
+</g>
+<!-- n:r3&#45;&#45;n:r4 -->
+<g id="edge21" class="edge">
+<title>n:r3&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M361.05,-502.64C369.79,-495.38 380.75,-486.29 389.53,-479"/>
+</g>
+<!-- n:r3&#45;&#45;n:core -->
+<g id="edge22" class="edge">
+<title>n:r3&#45;&#45;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M346.17,-502.6C346.98,-470.76 349.12,-387.61 349.94,-355.75"/>
+</g>
+<!-- n:r4&#45;&#45;n:core -->
+<g id="edge23" class="edge">
+<title>n:r4&#45;&#45;n:core</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M399.25,-453.54C388.78,-429.93 366.46,-379.6 355.96,-355.9"/>
+</g>
+<!-- n:core&#45;&#45;l:lan_attackers -->
+<g id="edge15" class="edge">
+<title>n:core&#45;&#45;l:lan_attackers</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M350.51,-330.39C350.55,-308.5 348.93,-262.48 336.24,-226.23 328.09,-202.93 311.47,-179.22 301,-165.67"/>
+</g>
+<!-- n:pc_a1 -->
+<g id="node1" class="node">
+<title>n:pc_a1</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="53.51,-717.12 -0.49,-717.12 -0.49,-692.12 53.51,-692.12 53.51,-717.12"/>
+<text text-anchor="middle" x="26.51" y="-701.82" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a1</text>
+</g>
+<!-- n:pc_a2 -->
+<g id="node2" class="node">
+<title>n:pc_a2</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="301.66,-741.46 247.66,-741.46 247.66,-716.46 301.66,-716.46 301.66,-741.46"/>
+<text text-anchor="middle" x="274.66" y="-726.16" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a2</text>
+</g>
+<!-- n:pc_a3 -->
+<g id="node3" class="node">
+<title>n:pc_a3</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="112.69,-593.98 58.69,-593.98 58.69,-568.98 112.69,-568.98 112.69,-593.98"/>
+<text text-anchor="middle" x="85.69" y="-578.68" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a3</text>
+</g>
+<!-- n:pc_a4 -->
+<g id="node4" class="node">
+<title>n:pc_a4</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="149.4,-828.63 95.4,-828.63 95.4,-803.63 149.4,-803.63 149.4,-828.63"/>
+<text text-anchor="middle" x="122.4" y="-813.33" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a4</text>
+</g>
+<!-- n:pc_b1 -->
+<g id="node5" class="node">
+<title>n:pc_b1</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="333.04,-254.43 279.04,-254.43 279.04,-229.43 333.04,-229.43 333.04,-254.43"/>
+<text text-anchor="middle" x="306.04" y="-239.13" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b1</text>
+</g>
+<!-- n:pc_b2 -->
+<g id="node6" class="node">
+<title>n:pc_b2</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="138.18,-271.04 84.18,-271.04 84.18,-246.04 138.18,-246.04 138.18,-271.04"/>
+<text text-anchor="middle" x="111.18" y="-255.74" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b2</text>
+</g>
+<!-- n:pc_b3 -->
+<g id="node7" class="node">
+<title>n:pc_b3</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="175,-406.03 121,-406.03 121,-381.03 175,-381.03 175,-406.03"/>
+<text text-anchor="middle" x="148" y="-390.73" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b3</text>
+</g>
+<!-- n:pc_b4 -->
+<g id="node8" class="node">
+<title>n:pc_b4</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="433.08,-265.96 379.08,-265.96 379.08,-240.96 433.08,-240.96 433.08,-265.96"/>
+<text text-anchor="middle" x="406.08" y="-250.66" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b4</text>
+</g>
+<!-- n:attacker -->
+<g id="node9" class="node">
+<title>n:attacker</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="232.75,-26.72 170.75,-26.72 170.75,-1.72 232.75,-1.72 232.75,-26.72"/>
+<text text-anchor="middle" x="201.75" y="-11.42" font-family="Helvetica,sans-Serif" font-size="11.00">attacker</text>
+</g>
+<!-- n:zombie_1 -->
+<g id="node10" class="node">
+<title>n:zombie_1</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="375.95,-25.24 307.95,-25.24 307.95,-0.24 375.95,-0.24 375.95,-25.24"/>
+<text text-anchor="middle" x="341.95" y="-9.94" font-family="Helvetica,sans-Serif" font-size="11.00">zombie_1</text>
+</g>
+<!-- n:zombie_2 -->
+<g id="node11" class="node">
+<title>n:zombie_2</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="472.04,-109.32 404.04,-109.32 404.04,-84.32 472.04,-84.32 472.04,-109.32"/>
+<text text-anchor="middle" x="438.04" y="-94.02" font-family="Helvetica,sans-Serif" font-size="11.00">zombie_2</text>
+</g>
+<!-- n:zombie_3 -->
+<g id="node12" class="node">
+<title>n:zombie_3</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="170.23,-159.98 102.23,-159.98 102.23,-134.98 170.23,-134.98 170.23,-159.98"/>
+<text text-anchor="middle" x="136.23" y="-144.68" font-family="Helvetica,sans-Serif" font-size="11.00">zombie_3</text>
+</g>
+<!-- n:server -->
+<g id="node13" class="node">
+<title>n:server</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="534.39,-365.86 480.39,-365.86 480.39,-340.86 534.39,-340.86 534.39,-365.86"/>
+<text text-anchor="middle" x="507.39" y="-350.56" font-family="Helvetica,sans-Serif" font-size="11.00">server</text>
+</g>
+<!-- n:r1 -->
+<g id="node14" class="node">
+<title>n:r1</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M253.6,-557.72C253.6,-557.72 216.27,-557.72 216.27,-557.72 212.1,-557.72 207.94,-553.56 207.94,-549.39 207.94,-549.39 207.94,-541.06 207.94,-541.06 207.94,-536.89 212.1,-532.72 216.27,-532.72 216.27,-532.72 253.6,-532.72 253.6,-532.72 257.77,-532.72 261.94,-536.89 261.94,-541.06 261.94,-541.06 261.94,-549.39 261.94,-549.39 261.94,-553.56 257.77,-557.72 253.6,-557.72"/>
+<text text-anchor="middle" x="234.94" y="-542.42" font-family="Helvetica,sans-Serif" font-size="11.00">r1</text>
+</g>
+<!-- n:r2 -->
+<g id="node15" class="node">
+<title>n:r2</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M301.85,-464.14C301.85,-464.14 264.51,-464.14 264.51,-464.14 260.35,-464.14 256.18,-459.97 256.18,-455.8 256.18,-455.8 256.18,-447.47 256.18,-447.47 256.18,-443.3 260.35,-439.14 264.51,-439.14 264.51,-439.14 301.85,-439.14 301.85,-439.14 306.01,-439.14 310.18,-443.3 310.18,-447.47 310.18,-447.47 310.18,-455.8 310.18,-455.8 310.18,-459.97 306.01,-464.14 301.85,-464.14"/>
+<text text-anchor="middle" x="283.18" y="-448.84" font-family="Helvetica,sans-Serif" font-size="11.00">r2</text>
+</g>
+<!-- n:r3 -->
+<g id="node16" class="node">
+<title>n:r3</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M364.51,-527.76C364.51,-527.76 327.17,-527.76 327.17,-527.76 323.01,-527.76 318.84,-523.6 318.84,-519.43 318.84,-519.43 318.84,-511.1 318.84,-511.1 318.84,-506.93 323.01,-502.76 327.17,-502.76 327.17,-502.76 364.51,-502.76 364.51,-502.76 368.67,-502.76 372.84,-506.93 372.84,-511.1 372.84,-511.1 372.84,-519.43 372.84,-519.43 372.84,-523.6 368.67,-527.76 364.51,-527.76"/>
+<text text-anchor="middle" x="345.84" y="-512.46" font-family="Helvetica,sans-Serif" font-size="11.00">r3</text>
+</g>
+<!-- n:r4 -->
+<g id="node17" class="node">
+<title>n:r4</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M423.55,-478.76C423.55,-478.76 386.22,-478.76 386.22,-478.76 382.05,-478.76 377.89,-474.59 377.89,-470.42 377.89,-470.42 377.89,-462.09 377.89,-462.09 377.89,-457.92 382.05,-453.76 386.22,-453.76 386.22,-453.76 423.55,-453.76 423.55,-453.76 427.72,-453.76 431.89,-457.92 431.89,-462.09 431.89,-462.09 431.89,-470.42 431.89,-470.42 431.89,-474.59 427.72,-478.76 423.55,-478.76"/>
+<text text-anchor="middle" x="404.89" y="-463.46" font-family="Helvetica,sans-Serif" font-size="11.00">r4</text>
+</g>
+<!-- n:core -->
+<g id="node18" class="node">
+<title>n:core</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M368.93,-355.57C368.93,-355.57 331.6,-355.57 331.6,-355.57 327.43,-355.57 323.27,-351.4 323.27,-347.24 323.27,-347.24 323.27,-338.9 323.27,-338.9 323.27,-334.74 327.43,-330.57 331.6,-330.57 331.6,-330.57 368.93,-330.57 368.93,-330.57 373.1,-330.57 377.27,-334.74 377.27,-338.9 377.27,-338.9 377.27,-347.24 377.27,-347.24 377.27,-351.4 373.1,-355.57 368.93,-355.57"/>
+<text text-anchor="middle" x="350.27" y="-340.27" font-family="Helvetica,sans-Serif" font-size="11.00">core</text>
+</g>
+<!-- l:lan_a -->
+<g id="node19" class="node">
+<title>l:lan_a</title>
+<path fill="#b8792a" stroke="#b8792a" d="M149.21,-675.62C149.21,-675.62 109.87,-675.62 109.87,-675.62 106.21,-675.62 102.54,-671.95 102.54,-668.28 102.54,-668.28 102.54,-660.95 102.54,-660.95 102.54,-657.28 106.21,-653.62 109.87,-653.62 109.87,-653.62 149.21,-653.62 149.21,-653.62 152.87,-653.62 156.54,-657.28 156.54,-660.95 156.54,-660.95 156.54,-668.28 156.54,-668.28 156.54,-671.95 152.87,-675.62 149.21,-675.62"/>
+<text text-anchor="middle" x="129.54" y="-662.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">lan_a</text>
+</g>
+<!-- l:lan_b -->
+<g id="node20" class="node">
+<title>l:lan_b</title>
+<path fill="#b8792a" stroke="#b8792a" d="M288.71,-309.82C288.71,-309.82 249.37,-309.82 249.37,-309.82 245.71,-309.82 242.04,-306.16 242.04,-302.49 242.04,-302.49 242.04,-295.16 242.04,-295.16 242.04,-291.49 245.71,-287.82 249.37,-287.82 249.37,-287.82 288.71,-287.82 288.71,-287.82 292.37,-287.82 296.04,-291.49 296.04,-295.16 296.04,-295.16 296.04,-302.49 296.04,-302.49 296.04,-306.16 292.37,-309.82 288.71,-309.82"/>
+<text text-anchor="middle" x="269.04" y="-296.32" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">lan_b</text>
+</g>
+<!-- l:lan_attackers -->
+<g id="node21" class="node">
+<title>l:lan_attackers</title>
+<path fill="#b8792a" stroke="#b8792a" d="M325.4,-165.27C325.4,-165.27 258.06,-165.27 258.06,-165.27 254.4,-165.27 250.73,-161.6 250.73,-157.93 250.73,-157.93 250.73,-150.6 250.73,-150.6 250.73,-146.93 254.4,-143.27 258.06,-143.27 258.06,-143.27 325.4,-143.27 325.4,-143.27 329.06,-143.27 332.73,-146.93 332.73,-150.6 332.73,-150.6 332.73,-157.93 332.73,-157.93 332.73,-161.6 329.06,-165.27 325.4,-165.27"/>
+<text text-anchor="middle" x="291.73" y="-151.77" font-family="Helvetica,sans-Serif" font-size="10.00" fill="white">lan_attackers</text>
+</g>
+</g>
+</svg>
+</div></div>
+      <div class="mockup"><div class="mockup-header">multi_AS (8 nodi, 3 AS)</div>
+        <div class="mockup-body gv"><svg width="392pt" height="385pt"
+ viewBox="0.00 0.00 391.80 384.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 370.4)">
+<title>lab</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-370.4 377.4,-370.4 377.4,14.4 -14.4,14.4"/>
+<!-- n:pc_a&#45;&#45;n:r1 -->
+<g id="edge1" class="edge">
+<title>n:pc_a&#45;&#45;n:r1</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M44.91,-113.99C62.88,-126.93 90.57,-146.86 108.48,-159.75"/>
+</g>
+<!-- n:pc_b&#45;&#45;n:r2 -->
+<g id="edge2" class="edge">
+<title>n:pc_b&#45;&#45;n:r2</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M313.38,-295.09C290.87,-282.33 256.26,-262.72 233.67,-249.92"/>
+</g>
+<!-- n:pc_c&#45;&#45;n:r3 -->
+<g id="edge3" class="edge">
+<title>n:pc_c&#45;&#45;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M236.31,-25.78C233.75,-49.68 228.3,-100.8 225.77,-124.51"/>
+</g>
+<!-- n:pc_d&#45;&#45;n:r4 -->
+<g id="edge4" class="edge">
+<title>n:pc_d&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M242.46,-330.66C252.41,-306.19 274.13,-252.77 284.06,-228.34"/>
+</g>
+<!-- n:r1&#45;&#45;n:r2 -->
+<g id="edge5" class="edge">
+<title>n:r1&#45;&#45;n:r2</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M142.41,-184.85C157.41,-196.26 179.46,-213.04 194.53,-224.5"/>
+</g>
+<!-- n:r1&#45;&#45;n:r3 -->
+<g id="edge6" class="edge">
+<title>n:r1&#45;&#45;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M153.14,-162.61C166.92,-157.68 183.59,-151.7 197.35,-146.77"/>
+</g>
+<!-- n:r2&#45;&#45;n:r3 -->
+<g id="edge7" class="edge">
+<title>n:r2&#45;&#45;n:r3</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M212.87,-224.51C215.42,-205.25 220.23,-168.84 222.77,-149.64"/>
+</g>
+<!-- n:r2&#45;&#45;n:r4 -->
+<g id="edge8" class="edge">
+<title>n:r2&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M238.48,-229.67C246.13,-227.56 254.43,-225.27 262.07,-223.16"/>
+</g>
+<!-- n:r3&#45;&#45;n:r4 -->
+<g id="edge9" class="edge">
+<title>n:r3&#45;&#45;n:r4</title>
+<path fill="none" stroke="#55606e" stroke-width="1.2" d="M234.84,-149.7C246.92,-164.37 266.75,-188.42 278.82,-203.08"/>
+</g>
+<!-- n:pc_a -->
+<g id="node1" class="node">
+<title>n:pc_a</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="54.26,-113.79 0.26,-113.79 0.26,-88.79 54.26,-88.79 54.26,-113.79"/>
+<text text-anchor="middle" x="27.26" y="-98.49" font-family="Helvetica,sans-Serif" font-size="11.00">pc_a</text>
+</g>
+<!-- n:pc_b -->
+<g id="node2" class="node">
+<title>n:pc_b</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="362.62,-320.19 308.62,-320.19 308.62,-295.19 362.62,-295.19 362.62,-320.19"/>
+<text text-anchor="middle" x="335.62" y="-304.89" font-family="Helvetica,sans-Serif" font-size="11.00">pc_b</text>
+</g>
+<!-- n:pc_c -->
+<g id="node3" class="node">
+<title>n:pc_c</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="264.67,-25.47 210.67,-25.47 210.67,-0.47 264.67,-0.47 264.67,-25.47"/>
+<text text-anchor="middle" x="237.67" y="-10.17" font-family="Helvetica,sans-Serif" font-size="11.00">pc_c</text>
+</g>
+<!-- n:pc_d -->
+<g id="node4" class="node">
+<title>n:pc_d</title>
+<polygon fill="#ffffff" stroke="#3b4a5a" points="264.3,-355.87 210.3,-355.87 210.3,-330.87 264.3,-330.87 264.3,-355.87"/>
+<text text-anchor="middle" x="237.3" y="-340.57" font-family="Helvetica,sans-Serif" font-size="11.00">pc_d</text>
+</g>
+<!-- n:r1 -->
+<g id="node5" class="node">
+<title>n:r1</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M144.65,-184.85C144.65,-184.85 107.32,-184.85 107.32,-184.85 103.15,-184.85 98.98,-180.68 98.98,-176.51 98.98,-176.51 98.98,-168.18 98.98,-168.18 98.98,-164.01 103.15,-159.85 107.32,-159.85 107.32,-159.85 144.65,-159.85 144.65,-159.85 148.82,-159.85 152.98,-164.01 152.98,-168.18 152.98,-168.18 152.98,-176.51 152.98,-176.51 152.98,-180.68 148.82,-184.85 144.65,-184.85"/>
+<text text-anchor="middle" x="125.98" y="-169.55" font-family="Helvetica,sans-Serif" font-size="11.00">r1</text>
+</g>
+<!-- n:r2 -->
+<g id="node6" class="node">
+<title>n:r2</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M229.87,-249.69C229.87,-249.69 192.53,-249.69 192.53,-249.69 188.37,-249.69 184.2,-245.52 184.2,-241.36 184.2,-241.36 184.2,-233.02 184.2,-233.02 184.2,-228.86 188.37,-224.69 192.53,-224.69 192.53,-224.69 229.87,-224.69 229.87,-224.69 234.03,-224.69 238.2,-228.86 238.2,-233.02 238.2,-233.02 238.2,-241.36 238.2,-241.36 238.2,-245.52 234.03,-249.69 229.87,-249.69"/>
+<text text-anchor="middle" x="211.2" y="-234.39" font-family="Helvetica,sans-Serif" font-size="11.00">r2</text>
+</g>
+<!-- n:r3 -->
+<g id="node7" class="node">
+<title>n:r3</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M243.09,-149.57C243.09,-149.57 205.76,-149.57 205.76,-149.57 201.59,-149.57 197.43,-145.4 197.43,-141.23 197.43,-141.23 197.43,-132.9 197.43,-132.9 197.43,-128.73 201.59,-124.57 205.76,-124.57 205.76,-124.57 243.09,-124.57 243.09,-124.57 247.26,-124.57 251.43,-128.73 251.43,-132.9 251.43,-132.9 251.43,-141.23 251.43,-141.23 251.43,-145.4 247.26,-149.57 243.09,-149.57"/>
+<text text-anchor="middle" x="224.43" y="-134.27" font-family="Helvetica,sans-Serif" font-size="11.00">r3</text>
+</g>
+<!-- n:r4 -->
+<g id="node8" class="node">
+<title>n:r4</title>
+<path fill="#e3f1ec" stroke="#1f6f5c" stroke-width="2" d="M307.87,-228.18C307.87,-228.18 270.54,-228.18 270.54,-228.18 266.37,-228.18 262.21,-224.01 262.21,-219.85 262.21,-219.85 262.21,-211.51 262.21,-211.51 262.21,-207.35 266.37,-203.18 270.54,-203.18 270.54,-203.18 307.87,-203.18 307.87,-203.18 312.04,-203.18 316.21,-207.35 316.21,-211.51 316.21,-211.51 316.21,-219.85 316.21,-219.85 316.21,-224.01 312.04,-228.18 307.87,-228.18"/>
+<text text-anchor="middle" x="289.21" y="-212.88" font-family="Helvetica,sans-Serif" font-size="11.00">r4</text>
+</g>
+</g>
+</svg>
+</div></div>
+    </div>
+  </div>
+</div>
