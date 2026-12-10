@@ -109,6 +109,12 @@ export interface LabDocument {
 
 // -- API answers ---------------------------------------------------------------
 
+// Which layout the server used for a document it handed over, and why not Graphviz.
+export interface Arranged {
+  engine: "dot" | "rows";
+  note: string | null;
+}
+
 export type TargetKind = "document" | "lab" | "node" | "port" | "network" | "addressing";
 
 export interface Target {

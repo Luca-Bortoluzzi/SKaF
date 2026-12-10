@@ -139,7 +139,7 @@ Client and service images must contain Python 3; clients also need `ping`.
 | `skaf run configs/Test1.yml` | start any lab with Katharà (`--no-terminals` opens no terminal); the lab is generated first if it is missing or older than its file |
 | `skaf run dos_lab --mode baseline` | run an experiment on a lab with server, attacker and zombies (options as for `simulate.sh`) |
 | `skaf stop dos_lab` | stop a running lab |
-| `skaf ui` | draw, validate, save and generate labs in a local web editor ([guide](docs/editor.md)) |
+| `skaf ui` | draw, validate, save and generate labs in a local web editor ([guide](docs/editor.md)); with Graphviz installed, labs are laid out as a hierarchy |
 | `skaf results` | list labs with saved results |
 | `skaf results dos_lab` | reports of the highest-numbered simulation of a lab (`--list`, `--simulation N`, `--plot`) |
 

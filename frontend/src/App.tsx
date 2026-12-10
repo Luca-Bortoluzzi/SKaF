@@ -22,7 +22,7 @@ import { Inspector } from "./Inspector";
 import { indexIssues } from "./issues";
 import { readKatharaFolder } from "./kathara";
 import { ProblemsDrawer } from "./Problems";
-import type { Analysis, LabDocument, Point, ProjectEntry, Schema, Selection } from "./types";
+import type { Analysis, Arranged, LabDocument, Point, ProjectEntry, Schema, Selection } from "./types";
 
 const DRAFT_KEY = "skf-editor-draft-v1";
 const VALIDATE_DELAY = 350;
@@ -104,6 +104,17 @@ function Editor() {
     setToasts((list) => [...list.slice(-3), { id, kind, text, sticky }]);
     if (!sticky) window.setTimeout(() => setToasts((list) => list.filter((t) => t.id !== id)), 6000);
   }, []);
+
+  // Why Graphviz was not used, once per distinct reason (it is the same on every open).
+  const layoutNotes = useRef(new Set<string>());
+  const showLayoutNote = useCallback(
+    (arranged: Arranged | undefined) => {
+      if (!arranged?.note || layoutNotes.current.has(arranged.note)) return;
+      layoutNotes.current.add(arranged.note);
+      toast("info", arranged.note);
+    },
+    [toast],
+  );
 
   const ask = useCallback(
     (title: string, message: ReactNode, confirmLabel: string, danger = false) =>
@@ -225,6 +236,7 @@ function Editor() {
         load(opened.document, opened.name, opened.base);
         setViewOnly(null);
         toast("info", `Opened configs/${name}.yml`);
+        showLayoutNote(opened.arranged);
       } catch (error) {
         if (error instanceof ApiError && error.reason === "not-representable") {
           // The editor would change this file: it has to be fixed as text first.
@@ -251,7 +263,7 @@ function Editor() {
         setBusy(null);
       }
     },
-    [load, toast],
+    [load, showLayoutNote, toast],
   );
 
   // The Open dialog already asked about unsaved changes.
@@ -273,13 +285,14 @@ function Editor() {
         });
         setDrawer(answer.notes.length ? "problems" : null);
         toast("info", `Opened the Katharà folder ${picked.folder} (read only)`);
+        showLayoutNote(answer.arranged);
       } catch (error) {
         toast("error", error instanceof Error ? error.message : String(error));
       } finally {
         setBusy(null);
       }
     },
-    [load, toast],
+    [load, showLayoutNote, toast],
   );
 
   const showOpen = useCallback(async () => {
@@ -401,6 +414,23 @@ function Editor() {
       setUnreachable(error instanceof Error ? error.message : String(error));
     }
   }, [doc, project]);
+
+  const rearrange = useCallback(async () => {
+    setBusy("Arranging…");
+    try {
+      const answer = await api.arrange(doc);
+      edit((d) => {
+        d.layout.nodes = answer.layout.nodes;
+        d.layout.networks = answer.layout.networks;
+      });
+      window.setTimeout(() => void flow.fitView({ padding: 0.25, maxZoom: 1.1 }), 50);
+      showLayoutNote(answer.arranged);
+    } catch (error) {
+      toast("error", error instanceof Error ? error.message : String(error));
+    } finally {
+      setBusy(null);
+    }
+  }, [doc, edit, flow, showLayoutNote, toast]);
 
   const deleteSelection = useCallback(() => {
     if (!selection) return;
@@ -535,6 +565,14 @@ function Editor() {
         <nav className="actions" aria-label="Edit">
           <button type="button" disabled={!!viewOnly || !history.past.length} onClick={() => dispatch({ type: "undo" })} title="Ctrl+Z">Undo</button>
           <button type="button" disabled={!!viewOnly || !history.future.length} onClick={() => dispatch({ type: "redo" })} title="Ctrl+Y">Redo</button>
+          <button
+            type="button"
+            disabled={!!busy || (!doc.nodes.length && !doc.networks.length)}
+            onClick={() => void rearrange()}
+            title="Arrange the drawing automatically (Graphviz)"
+          >
+            Rearrange
+          </button>
         </nav>
         <nav className="actions" aria-label="Lab">
           <button type="button" disabled={!!viewOnly} onClick={() => void validateNow()}>Validate</button>

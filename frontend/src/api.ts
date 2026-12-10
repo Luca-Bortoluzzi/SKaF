@@ -1,7 +1,7 @@
 // Calls to the `skaf ui` server. Every call carries the session token the server
 // wrote into the page (or, with `npm run dev`, the ?token= of the address).
 
-import type { Analysis, LabDocument, ProjectEntry, Schema } from "./types";
+import type { Analysis, Arranged, LabDocument, Layout, ProjectEntry, Schema } from "./types";
 
 function sessionToken(): string {
   const fromPage = document.querySelector<HTMLMetaElement>('meta[name="skf-token"]')?.content ?? "";
@@ -71,7 +71,7 @@ export const api = {
   schema: () => call<Schema>("GET", "/api/schema"),
   projects: () => call<{ workspace: string; projects: ProjectEntry[] }>("GET", "/api/projects"),
   open: (name: string) =>
-    call<{ name: string; document: LabDocument; base: string }>(
+    call<{ name: string; document: LabDocument; base: string; arranged: Arranged }>(
       "GET",
       `/api/projects/${encodeURIComponent(name)}`,
     ),
@@ -86,7 +86,9 @@ export const api = {
       overwrite,
     }),
   viewKathara: (folder: string, files: Record<string, string>, paths: string[]) =>
-    call<{ document: LabDocument; notes: string[] }>("POST", "/api/kathara/view", { folder, files, paths }),
+    call<{ document: LabDocument; notes: string[]; arranged: Arranged }>("POST", "/api/kathara/view", { folder, files, paths }),
+  arrange: (document: LabDocument) =>
+    call<{ layout: Pick<Layout, "nodes" | "networks">; arranged: Arranged }>("POST", "/api/layout", { document }),
   generate: (document: LabDocument, project: string | null, overwrite = false) =>
     call<{ lab_dir: string; lab: string; revision: number; next: string[] }>("POST", "/api/generate", {
       document,

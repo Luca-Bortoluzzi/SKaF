@@ -114,7 +114,7 @@ def dot_source(document: dict[str, Any]) -> tuple[str, list[Vertex]]:
     depth = _depths(vertices, edges, routers)
     lines = [
         "digraph lab {",
-        "  graph [rankdir=TB nodesep=0.4 ranksep=0.7];",
+        "  graph [rankdir=TB nodesep=0.5 ranksep=1.1];",
         '  node [shape=box fixedsize=true label=""];',
         "  edge [dir=none];",
     ]
