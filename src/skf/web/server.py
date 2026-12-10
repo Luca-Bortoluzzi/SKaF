@@ -7,6 +7,7 @@
     POST /api/export                 document -> YAML text, nothing written
     PUT  /api/projects/{name}        save configs/<name>.yml (the drawing itself is not saved)
     POST /api/generate               validate again and write labs/<lab.name>/
+    POST /api/kathara/view           Katharà lab files -> read-only document, nothing written
 
 Every API call must carry the session token printed into the page, come from
 the page's own origin and name this server in its Host header: listening on
@@ -38,7 +39,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from skf.generator.gen_lab import write_lab
 from skf.generator.loader import default_dictionary
 from skf.generator.parser import Lab, read_lab_text
-from skf.web import project
+from skf.web import kathara, project
 
 STATIC_DIR = Path(__file__).with_name("static")
 MAX_BODY_BYTES = 2_000_000
@@ -244,6 +245,22 @@ def create_app(workspace: Path, labs_dir: Path, token: Optional[str] = None, all
             result.pop("lab")
             raise HTTPException(status_code=422, detail={"message": "the project has repeated names", **result})
         return {"yaml": result["yaml"]}
+
+    @app.post("/api/kathara/view")
+    def view_kathara(payload: dict = Body(...)) -> dict[str, Any]:
+        """A Katharà lab folder the browser read, as a document to look at: nothing is written."""
+        folder, files, paths = payload.get("folder"), payload.get("files"), payload.get("paths", [])
+        if not isinstance(folder, str) or not folder:
+            raise HTTPException(status_code=400, detail="folder must be a non-empty string")
+        if not isinstance(files, dict) or not all(isinstance(text, str) for text in files.values()):
+            raise HTTPException(status_code=400, detail="files must map file names to their text")
+        if not isinstance(paths, list) or not all(isinstance(path, str) for path in paths):
+            raise HTTPException(status_code=400, detail="paths must be a list of strings")
+        try:
+            document, notes = kathara.view_folder(folder, files, paths)
+        except kathara.FolderError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"document": document, "notes": notes}
 
     @app.put("/api/projects/{name}")
     def save_project(name: str, payload: dict = Body(...)) -> dict[str, Any]:

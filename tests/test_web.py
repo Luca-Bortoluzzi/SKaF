@@ -374,6 +374,42 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(set(schema["node_types"]), {"host", "router", "switch"})
         self.assertIn("totally_stub", schema["area_types"])
 
+    def snapshot(self) -> list[str]:
+        return sorted(str(path.relative_to(self.tmp)) for path in self.tmp.rglob("*"))
+
+    def test_kathara_view(self):
+        before = self.snapshot()
+        body = {
+            "folder": "course_lab",
+            "files": {"lab.conf": 'r1[0]="A"\npc1[0]="A"\n', "r1.startup": "systemctl start frr\n"},
+            "paths": ["lab.conf", "r1.startup", "shared/notes.txt"],
+        }
+        answer = self.api("POST", "/api/kathara/view", json=body)
+        self.assertEqual(answer.status_code, 200, answer.text)
+        data = answer.json()
+        self.assertEqual(data["document"]["lab"]["name"], "course_lab")
+        self.assertEqual([node["type"] for node in data["document"]["nodes"]], ["router", "host"])
+        self.assertEqual(data["notes"], [])
+        self.assertEqual(self.snapshot(), before)
+
+    def test_kathara_view_rejects(self):
+        url = "/api/kathara/view"
+        good = {"folder": "lab", "files": {"lab.conf": "a[0]=X\n"}, "paths": []}
+        self.assertEqual(self.client.post(url, json=good).status_code, 401)
+        for body in (
+            {**good, "files": {"a.startup": ""}},
+            {**good, "files": {"lab.conf": "", "../evil.startup": ""}},
+            {**good, "files": [["lab.conf", ""]]},
+            {**good, "files": {"lab.conf": 3}},
+            {**good, "folder": ""},
+            {**good, "paths": "lab.conf"},
+            {**good, "paths": [1]},
+        ):
+            with self.subTest(body=body):
+                self.assertEqual(self.api("POST", url, json=body).status_code, 400)
+        huge = {**good, "files": {"lab.conf": "a[0]=X\n", "a.startup": "x" * (server.MAX_BODY_BYTES + 1)}}
+        self.assertEqual(self.api("POST", url, json=huge).status_code, 413)
+
     def test_list_and_open(self):
         listed = self.api("GET", "/api/projects").json()
         self.assertEqual([p["name"] for p in listed["projects"]], ["client-router-server"])
