@@ -269,4 +269,4 @@ python3 scripts/run_connection_tests.py --help
 
 ## License
 
-SKaF is distributed under the [GNU General Public License v3.0](LICENSE).
+SKaF is distributed under the [MIT License](LICENSE).
