@@ -113,9 +113,10 @@ not rewritten at all. When something changes, ruamel.yaml normalizes spacing
 inside one-line mappings (`{network: lan, ip: auto}`) and trailing spaces.
 
 **Open** lists the `.yml` files of the workspace. A lab always opens with an
-automatic layout computed by Graphviz `dot`: a hierarchy with the most
-connected router at the top, then the other routers, then LANs and switches,
-and the hosts at the bottom. **Rearrange** applies it again to the drawing
+automatic layout computed by Graphviz `dot`: a hierarchy that starts from the
+most connected router (in a lab without routers, a switch or LAN) at the top,
+and puts each element one row below what links it to that router, so hosts
+usually end up at the bottom. **Rearrange** applies it again to the drawing
 that is open (for example after adding nodes); Ctrl+Z undoes it. Without
 Graphviz, or if `dot` fails or takes more than 5 seconds, the editor uses a
 simple layout (routers in a row, LANs and switches above and below, hosts

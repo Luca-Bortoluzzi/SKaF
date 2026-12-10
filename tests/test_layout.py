@@ -142,6 +142,42 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual(result, {"engine": "rows", "note": "Graphviz failed (boom): using the simple layout."})
         self.assertEqual(document["layout"], project.auto_layout(document))
 
+    def test_undecodable_output_falls_back(self):
+        fake = self.script("printf '\\377\\376 bad\\n' >&2\nprintf '\\377\\376'\nexit 1")
+        document = lab_document("multi_AS")
+        with mock.patch("skf.web.layout.shutil.which", return_value=fake):
+            result = layout.arrange(document)
+        self.assertEqual(result["engine"], "rows")
+        self.assertTrue(result["note"].startswith("Graphviz failed ("), result["note"])
+        self.assertEqual(document["layout"], project.auto_layout(document))
+
+    def test_unexpected_error_falls_back(self):
+        document = lab_document("multi_AS")
+        with mock.patch("skf.web.layout.dot_source", side_effect=RuntimeError("surprise")):
+            result = layout.arrange(document)
+        self.assertEqual(result, {"engine": "rows", "note": "Graphviz failed (surprise): using the simple layout."})
+
+    def test_root_without_routers_is_a_switch_or_lan(self):
+        # h has two cables, as many as the switch: the switch must still be the root
+        document = {
+            "nodes": [
+                {"id": "n:h", "name": "h", "type": "host", "ports": [
+                    {"id": "a", "network": None, "switch": "n:s", "ip": None},
+                    {"id": "b", "network": "l:x", "ip": None},
+                ]},
+                {"id": "n:s", "name": "s", "type": "switch", "ports": [{"id": "c", "connect": "n:h"}, {"id": "d", "connect": "n:g"}]},
+                {"id": "n:g", "name": "g", "type": "host", "ports": [{"id": "e", "network": None, "switch": "n:s", "ip": None}]},
+                {"id": "n:k", "name": "k", "type": "host", "ports": [{"id": "f", "network": "l:x", "ip": None}]},
+            ],
+            "networks": [{"id": "l:x", "name": "x", "kind": "lan", "subnet": None, "capture": False}],
+            "layout": {"nodes": {}, "networks": {}},
+        }
+        source, vertices = layout.dot_source(document)
+        found = edges(source)
+        roots = {a for a, _, _ in found} - {b for _, b, _ in found}
+        self.assertNotIn(vertex_of(vertices, "node", "n:h"), roots)
+        self.assertTrue(roots <= {vertex_of(vertices, "node", "n:s"), vertex_of(vertices, "network", "l:x")}, roots)
+
     def test_slow_dot_falls_back(self):
         fake = self.script("exec sleep 3")
         document = lab_document("multi_AS")

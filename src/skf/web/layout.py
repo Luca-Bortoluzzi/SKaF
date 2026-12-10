@@ -77,8 +77,12 @@ def _graph(document: dict[str, Any]) -> tuple[list[Vertex], list[tuple[int, int]
     return vertices, edges
 
 
-def _depths(vertices: list[Vertex], edges: list[tuple[int, int]], routers: set[int]) -> dict[int, int]:
-    """Breadth-first depth of every vertex from the root of its connected part."""
+def _depths(vertices: list[Vertex], edges: list[tuple[int, int]], routers: set[int], hubs: set[int]) -> dict[int, int]:
+    """Breadth-first depth of every vertex from the root of its connected part.
+
+    The root is a router; in a part without routers, a switch or LAN (``hubs``);
+    only a part of hosts alone is rooted at a host.
+    """
     neighbours: dict[int, list[int]] = {index: [] for index in range(len(vertices))}
     for a, b in edges:
         neighbours[a].append(b)
@@ -93,7 +97,7 @@ def _depths(vertices: list[Vertex], edges: list[tuple[int, int]], routers: set[i
                 if other not in part:
                     part.add(other)
                     queue.append(other)
-        candidates = sorted(part & routers) or sorted(part)
+        candidates = sorted(part & routers) or sorted(part & hubs) or sorted(part)
         root = min(candidates, key=lambda v: (-sum(1 for n in neighbours[v] if n in routers), -len(neighbours[v]), v))
         depth[root] = 0
         queue = deque([root])
@@ -109,9 +113,11 @@ def _depths(vertices: list[Vertex], edges: list[tuple[int, int]], routers: set[i
 def dot_source(document: dict[str, Any]) -> tuple[str, list[Vertex]]:
     """The ``dot`` digraph of a document, and what each ``vN`` stands for."""
     vertices, edges = _graph(document)
-    routers = {index for index, (kind, item, _, _) in enumerate(vertices)
-               if kind == "node" and document["nodes"][index].get("type") == "router"}
-    depth = _depths(vertices, edges, routers)
+    types = [document["nodes"][index].get("type") if kind == "node" else "lan"
+             for index, (kind, _, _, _) in enumerate(vertices)]
+    routers = {index for index, kind in enumerate(types) if kind == "router"}
+    hubs = {index for index, kind in enumerate(types) if kind in ("switch", "lan")}
+    depth = _depths(vertices, edges, routers, hubs)
     lines = [
         "digraph lab {",
         "  graph [rankdir=TB nodesep=0.5 ranksep=1.1];",
@@ -163,7 +169,9 @@ def hierarchical_layout(document: dict[str, Any], timeout: float = DOT_TIMEOUT) 
     if not vertices:
         return {"nodes": {}, "networks": {}}, None
     try:
-        done = subprocess.run([program, "-Tplain"], input=source, capture_output=True, text=True, timeout=timeout)
+        # errors="replace": a message dot prints in another encoding must not escape the fallback
+        done = subprocess.run([program, "-Tplain"], input=source, capture_output=True,
+                              encoding="utf-8", errors="replace", timeout=timeout)
     except subprocess.TimeoutExpired:
         return None, NOTE_TIMEOUT
     except OSError as exc:
@@ -179,7 +187,10 @@ def hierarchical_layout(document: dict[str, Any], timeout: float = DOT_TIMEOUT) 
 
 def arrange(document: dict[str, Any], timeout: float = DOT_TIMEOUT) -> dict[str, Any]:
     """Lay the document out (in place, keeping its viewport); say which engine did it and why."""
-    positions, note = hierarchical_layout(document, timeout)
+    try:
+        positions, note = hierarchical_layout(document, timeout)
+    except Exception as exc:  # noqa: BLE001 - no Graphviz problem may stop a lab from opening
+        positions, note = None, _failed(str(exc))
     engine = "dot"
     if positions is None:
         positions, engine = auto_layout(document), "rows"
