@@ -626,6 +626,7 @@ function Editor() {
             tab={drawer}
             onTab={setDrawer}
             unreachable={unreachable}
+            readOnly={!!viewOnly}
             onSelect={(next) => setSelection(next)}
           />
         </main>

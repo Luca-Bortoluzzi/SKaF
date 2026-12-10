@@ -31,13 +31,18 @@ LAB_INFO = {
 _NODE_LINE = re.compile(r"^(?P<node>[^\s\[\]=]+)\[(?P<key>[^\]]+)\]\s*=\s*(?P<value>.*)$")
 _LAB_LINE = re.compile(r"^(?P<key>LAB_[A-Z_]+)\s*=\s*(?P<value>.*)$")
 _SWITCH = re.compile(r"type\s+bridge|brctl\s+addbr|ovs-vsctl\s+add-br")
-_ROUTER = re.compile(r"\b(frr|quagga|zebra|ospfd|bgpd|ripd|bird)\b|ip_forward\s*=\s*1")
+_ROUTER = re.compile(
+    r"\b(frr|quagga|zebra|ospfd|bgpd|ripd|bird)\b|ip_forward\s*=\s*1|forwarding\s*=\s*1"
+    r"|echo\s+1\s*>\s*/proc/sys/net/ipv4/(ip_forward|conf/\S+/forwarding)"
+)
 _CIDR = re.compile(r"^\d{1,3}(\.\d{1,3}){3}/\d{1,2}$")
 _IFCONFIG = re.compile(
     r"\bifconfig\s+(?P<dev>eth\d+)\s+(?P<ip>\d{1,3}(?:\.\d{1,3}){3})(?:/(?P<len>\d{1,2}))?"
     r"(?:.*\bnetmask\s+(?P<mask>\d{1,3}(?:\.\d{1,3}){3}))?"
 )
 _STARTUP_NAME = re.compile(r"^[^/\\]+\.startup$")
+SHARED_STARTUP = "shared.startup"  # Katharà runs it on every device: not a node
+MAX_INTERFACE = 1023  # a larger ethN is a mistake (or a trap): it would make millions of ports
 
 
 class FolderError(ValueError):
@@ -84,6 +89,9 @@ def _read_lab_conf(text: str) -> _LabConf:
             node = interfaces.setdefault(name, {})
             if key.isdigit():
                 index = int(key)
+                if index > MAX_INTERFACE:
+                    notes.append(f"lab.conf line {number}: interface number {index} is too large, line skipped")
+                    continue
                 domain = value.split("/", 1)[0]
                 if index in node:
                     notes.append(f"lab.conf line {number}: {name}[{index}] repeated, the last one is shown")
@@ -104,7 +112,12 @@ def _read_lab_conf(text: str) -> _LabConf:
     return conf
 
 
+def _without_comments(startup: str) -> str:
+    return "\n".join(line for line in startup.splitlines() if not line.lstrip().startswith("#"))
+
+
 def _node_type(name: str, startup: str, paths: Sequence[str], forwarding: bool) -> str:
+    startup = _without_comments(startup)
     if _SWITCH.search(startup):
         return "switch"
     if forwarding or _ROUTER.search(startup) or any(path.startswith((f"{name}/etc/frr/", f"{name}/etc/quagga/")) for path in paths):
@@ -153,7 +166,7 @@ def view_folder(folder: str, files: Mapping[str, str], paths: Sequence[str]) -> 
     conf = _read_lab_conf(files["lab.conf"])
     interfaces, domains, notes = conf.interfaces, conf.domains, conf.notes
     for name in files:
-        if name != "lab.conf":
+        if name not in ("lab.conf", SHARED_STARTUP):
             interfaces.setdefault(name[: -len(".startup")], {})
     if not interfaces:
         notes.append("lab.conf lists no nodes")

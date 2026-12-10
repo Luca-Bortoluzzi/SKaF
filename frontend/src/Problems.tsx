@@ -26,13 +26,14 @@ export function selectionFor(issue: Issue): Selection {
   return null;
 }
 
-export function ProblemsDrawer({ doc, analysis, tab, onTab, onSelect, unreachable }: {
+export function ProblemsDrawer({ doc, analysis, tab, onTab, onSelect, unreachable, readOnly = false }: {
   doc: LabDocument;
   analysis: Analysis | null;
   tab: "problems" | "yaml" | null;
   onTab: (tab: "problems" | "yaml" | null) => void;
   onSelect: (selection: Selection) => void;
   unreachable: string | null;
+  readOnly?: boolean; // a Katharà folder: notes on lab.conf, no YAML
 }) {
   const issues = analysis?.issues ?? [];
   const errors = issues.filter((issue) => issue.severity === "error").length;
@@ -46,9 +47,11 @@ export function ProblemsDrawer({ doc, analysis, tab, onTab, onSelect, unreachabl
           {errors > 0 && <span className="badge badge-error">{errors}</span>}
           {warnings > 0 && <span className="badge badge-warning">{warnings}</span>}
         </button>
-        <button type="button" role="tab" aria-selected={tab === "yaml"} onClick={() => toggle("yaml")}>
-          YAML
-        </button>
+        {!readOnly && (
+          <button type="button" role="tab" aria-selected={tab === "yaml"} onClick={() => toggle("yaml")}>
+            YAML
+          </button>
+        )}
         {tab && (
           <button type="button" className="drawer-close" aria-label="Close panel" onClick={() => onTab(null)}>
             ✕
@@ -59,7 +62,9 @@ export function ProblemsDrawer({ doc, analysis, tab, onTab, onSelect, unreachabl
         <div className="drawer-body">
           {unreachable && <p className="problem-error drawer-empty">{unreachable}</p>}
           {!unreachable && issues.length === 0 && (
-            <p className="drawer-empty">{analysis ? "No issues: the lab can be generated." : "Validation in progress…"}</p>
+            <p className="drawer-empty">
+              {readOnly ? "Every line of lab.conf was read." : analysis ? "No issues: the lab can be generated." : "Validation in progress…"}
+            </p>
           )}
           <ul className="problem-list">
             {issues.map((issue, index) => {
@@ -78,7 +83,7 @@ export function ProblemsDrawer({ doc, analysis, tab, onTab, onSelect, unreachabl
           </ul>
         </div>
       )}
-      {tab === "yaml" && (
+      {tab === "yaml" && !readOnly && (
         <div className="drawer-body">
           {analysis && !analysis.yaml ? (
             <p className="drawer-empty">YAML cannot be written while nodes or networks have duplicate names.</p>

@@ -114,6 +114,33 @@ class KatharaViewTest(unittest.TestCase):
         self.assertEqual(node(document, "pc1")["type"], "host")
         self.assertEqual(notes, [])
 
+    def test_shared_startup_is_not_a_node(self):
+        files = {"lab.conf": "a[0]=X\nb[0]=X\n", "shared.startup": "echo common to every device\n"}
+        document, _ = kathara.view_folder("lab", files, [])
+        self.assertEqual([item["name"] for item in document["nodes"]], ["a", "b"])
+
+    def test_forwarding_through_proc_makes_a_router(self):
+        files = {"lab.conf": "r[0]=X\nh[0]=X\n", "r.startup": "echo 1 > /proc/sys/net/ipv4/ip_forward\n"}
+        document, _ = kathara.view_folder("lab", files, [])
+        self.assertEqual(node(document, "r")["type"], "router")
+        self.assertEqual(node(document, "h")["type"], "host")
+
+    def test_commented_lines_do_not_set_the_type(self):
+        files = {
+            "lab.conf": "a[0]=X\nb[0]=X\n",
+            "a.startup": "# systemctl start frr\nip address add 10.0.0.1/24 dev eth0\n",
+            "b.startup": "  #brctl addbr br0\n",
+        }
+        document, _ = kathara.view_folder("lab", files, [])
+        self.assertEqual([node(document, n)["type"] for n in "ab"], ["host", "host"])
+
+    def test_absurd_interface_number_is_skipped(self):
+        files = {"lab.conf": "a[0]=X\na[3000000]=Y\nb[0]=X\n"}
+        document, notes = kathara.view_folder("lab", files, [])
+        self.assertEqual(len(node(document, "a")["ports"]), 1)
+        self.assertNotIn("Y", network_names(document))
+        self.assertEqual(notes, ["lab.conf line 2: interface number 3000000 is too large, line skipped"])
+
     def test_switch_on_shared_domain(self):
         files = {
             "lab.conf": "sw1[0]=X\na[0]=X\nb[0]=X\nsw1[1]=lonely\n",
