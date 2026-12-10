@@ -8,6 +8,11 @@
     PUT  /api/projects/{name}        save configs/<name>.yml (the drawing itself is not saved)
     POST /api/generate               validate again and write labs/<lab.name>/
     POST /api/kathara/view           Katharà lab files -> read-only document, nothing written
+    POST /api/layout                 document -> hierarchical positions (Graphviz dot, or the simple layout)
+
+Documents handed to the editor (open, Katharà view, layout) are laid out by
+Graphviz ``dot`` when it is installed; ``arranged`` says which engine was used
+and, on a fallback, why.
 
 Every API call must carry the session token printed into the page, come from
 the page's own origin and name this server in its Host header: listening on
@@ -25,6 +30,7 @@ diagnostics): it has to be fixed as text first.
 from __future__ import annotations
 
 import contextlib
+import copy
 import fcntl
 import hashlib
 import os
@@ -39,7 +45,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from skf.generator.gen_lab import write_lab
 from skf.generator.loader import default_dictionary
 from skf.generator.parser import Lab, read_lab_text
-from skf.web import kathara, project
+from skf.web import kathara, layout, project
 
 STATIC_DIR = Path(__file__).with_name("static")
 MAX_BODY_BYTES = 2_000_000
@@ -223,7 +229,8 @@ def create_app(workspace: Path, labs_dir: Path, token: Optional[str] = None, all
             document = project.open_config(config)
         except project.NotRepresentable as exc:
             raise unopenable(path, text, str(exc)) from exc
-        return {"name": name, "document": document, "base": _digest(text)}
+        arranged = layout.arrange(document)
+        return {"name": name, "document": document, "base": _digest(text), "arranged": arranged}
 
     @app.post("/api/validate")
     def validate(payload: dict = Body(...)) -> dict[str, Any]:
@@ -260,7 +267,21 @@ def create_app(workspace: Path, labs_dir: Path, token: Optional[str] = None, all
             document, notes = kathara.view_folder(folder, files, paths)
         except kathara.FolderError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
-        return {"document": document, "notes": notes}
+        arranged = layout.arrange(document)
+        return {"document": document, "notes": notes, "arranged": arranged}
+
+    @app.post("/api/layout")
+    def arrange_layout(payload: dict = Body(...)) -> dict[str, Any]:
+        """Positions for the document's nodes and LANs; the document itself is not kept."""
+        document = payload.get("document")
+        try:
+            project.check_document(document)
+        except project.DocumentError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        copied = copy.deepcopy(document)
+        arranged = layout.arrange(copied)
+        positions = {key: value for key, value in copied["layout"].items() if key != "viewport"}
+        return {"layout": positions, "arranged": arranged}
 
     @app.put("/api/projects/{name}")
     def save_project(name: str, payload: dict = Body(...)) -> dict[str, Any]:

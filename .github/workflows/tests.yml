@@ -17,6 +17,10 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install Graphviz
+        # dot: the editor's hierarchical layout (tests that run it are skipped without it)
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+
       - name: Install dependencies
         # fastapi, uvicorn, ruamel.yaml and httpx: the editor (skaf ui) and its tests
         run: python -m pip install PyYAML "fastapi>=0.100" "uvicorn>=0.23" "ruamel.yaml>=0.17" httpx

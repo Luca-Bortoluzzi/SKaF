@@ -390,7 +390,39 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(data["document"]["lab"]["name"], "course_lab")
         self.assertEqual([node["type"] for node in data["document"]["nodes"]], ["router", "host"])
         self.assertEqual(data["notes"], [])
+        self.assertIn(data["arranged"]["engine"], ("dot", "rows"))
         self.assertEqual(self.snapshot(), before)
+
+    def test_open_reports_layout_engine(self):
+        answer = self.api("GET", "/api/projects/client-router-server").json()
+        self.assertIn(answer["arranged"]["engine"], ("dot", "rows"))
+        if shutil.which("dot"):
+            self.assertEqual(answer["arranged"], {"engine": "dot", "note": None})
+
+    def test_layout_endpoint(self):
+        document = self.api("GET", "/api/projects/client-router-server").json()["document"]
+        before = self.snapshot()
+        answer = self.api("POST", "/api/layout", json={"document": document})
+        self.assertEqual(answer.status_code, 200, answer.text)
+        data = answer.json()
+        self.assertEqual(set(data["layout"]["nodes"]), {node["id"] for node in document["nodes"]})
+        self.assertNotIn("viewport", data["layout"])
+        self.assertIn(data["arranged"]["engine"], ("dot", "rows"))
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(self.api("POST", "/api/layout", json={"document": "x"}).status_code, 400)
+        self.assertEqual(self.client.post("/api/layout", json={"document": document}).status_code, 401)
+
+    def test_layout_endpoint_without_graphviz(self):
+        from unittest import mock
+
+        document = self.api("GET", "/api/projects/client-router-server").json()["document"]
+        with mock.patch("skf.web.layout.shutil.which", return_value=None):
+            data = self.api("POST", "/api/layout", json={"document": document}).json()
+        self.assertEqual(data["arranged"], {
+            "engine": "rows",
+            "note": "Graphviz is not installed (sudo apt install graphviz): using the simple layout.",
+        })
+        self.assertEqual(set(data["layout"]["nodes"]), {node["id"] for node in document["nodes"]})
 
     def test_kathara_view_rejects(self):
         url = "/api/kathara/view"
