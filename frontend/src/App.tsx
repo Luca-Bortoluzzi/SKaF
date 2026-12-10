@@ -20,6 +20,7 @@ import {
 } from "./document";
 import { Inspector } from "./Inspector";
 import { indexIssues } from "./issues";
+import { readKatharaFolder } from "./kathara";
 import { ProblemsDrawer } from "./Problems";
 import type { Analysis, LabDocument, Point, ProjectEntry, Schema, Selection } from "./types";
 
@@ -72,7 +73,9 @@ function Editor() {
   const [project, setProject] = useState<string | null>(null);
   const [base, setBase] = useState<string | null>(null);
   const [saved, setSaved] = useState(() => fingerprint(doc));
-  const dirty = fingerprint(doc) !== saved;
+  // A Katharà folder shown read only: nothing to save, validate or keep as a draft.
+  const [viewOnly, setViewOnly] = useState<{ folder: string } | null>(null);
+  const dirty = !viewOnly && fingerprint(doc) !== saved;
 
   const [schema, setSchema] = useState<Schema | null>(null);
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
@@ -152,6 +155,10 @@ function Editor() {
   const sequence = useRef(0);
   useEffect(() => {
     const ticket = ++sequence.current;
+    if (viewOnly) {
+      setChecking(false);
+      return;
+    }
     setChecking(true);
     const timer = window.setTimeout(() => {
       api
@@ -168,7 +175,7 @@ function Editor() {
         .finally(() => ticket === sequence.current && setChecking(false));
     }, VALIDATE_DELAY);
     return () => window.clearTimeout(timer);
-  }, [doc, project]);
+  }, [doc, project, viewOnly]);
 
   useEffect(() => {
     api.schema().then(setSchema).catch(() => undefined);
@@ -196,15 +203,17 @@ function Editor() {
   }, [dirty]);
 
   useEffect(() => {
-    if (project) document.title = `${project}${dirty ? " (modified)" : ""} · SKaF editor`;
+    if (viewOnly) document.title = `${viewOnly.folder} (Katharà, read only) · SKaF editor`;
+    else if (project) document.title = `${project}${dirty ? " (modified)" : ""} · SKaF editor`;
     else document.title = "SKaF editor";
-  }, [project, dirty]);
+  }, [project, dirty, viewOnly]);
 
   // -- actions ----------------------------------------------------------------------------
 
   const newLab = useCallback(async () => {
     if (!(await discardChanges("create a new lab"))) return;
     load(emptyDocument(), null, null);
+    setViewOnly(null);
   }, [discardChanges, load]);
 
   const openProject = useCallback(
@@ -214,6 +223,7 @@ function Editor() {
       try {
         const opened = await api.open(name);
         load(opened.document, opened.name, opened.base);
+        setViewOnly(null);
         toast("info", `Opened configs/${name}.yml`);
       } catch (error) {
         if (error instanceof ApiError && error.reason === "not-representable") {
@@ -244,14 +254,45 @@ function Editor() {
     [load, toast],
   );
 
+  // The Open dialog already asked about unsaved changes.
+  const openFolder = useCallback(
+    async (files: FileList) => {
+      setDialog(null);
+      setBusy("Opening…");
+      try {
+        const picked = await readKatharaFolder(files);
+        const answer = await api.viewKathara(picked.folder, picked.files, picked.paths);
+        load(answer.document, null, null);
+        setViewOnly({ folder: picked.folder });
+        setAnalysis({
+          revision: answer.document.revision,
+          valid: true,
+          yaml: "",
+          issues: answer.notes.map((message) => ({ severity: "warning", message, path: "", line: null, target: { kind: "document" } })),
+          derived: { ports: {}, gateways: {} },
+        });
+        setDrawer(answer.notes.length ? "problems" : null);
+        toast("info", `Opened the Katharà folder ${picked.folder} (read only)`);
+      } catch (error) {
+        toast("error", error instanceof Error ? error.message : String(error));
+      } finally {
+        setBusy(null);
+      }
+    },
+    [load, toast],
+  );
+
   const showOpen = useCallback(async () => {
     if (!(await discardChanges("open another lab"))) return;
     setDialog({ kind: "open", projects: null, workspace: "" });
     try {
       const listed = await api.projects();
-      setDialog({ kind: "open", projects: listed.projects, workspace: listed.workspace });
+      // A Katharà folder may have been opened from the dialog meanwhile: do not reopen it.
+      setDialog((current) =>
+        current?.kind === "open" ? { kind: "open", projects: listed.projects, workspace: listed.workspace } : current,
+      );
     } catch (error) {
-      setDialog(null);
+      setDialog((current) => (current?.kind === "open" ? null : current));
       toast("error", error instanceof Error ? error.message : String(error));
     }
   }, [discardChanges, toast]);
@@ -426,10 +467,14 @@ function Editor() {
       const key = event.key.toLowerCase();
       if (mod && key === "s") {
         event.preventDefault();
-        save();
+        if (!viewOnly) save();
         return;
       }
       if (isTyping(event.target)) return;
+      if (viewOnly) {
+        if (event.key === "Escape") setSelection(null);
+        return;
+      }
       if (mod && key === "z" && !event.shiftKey) {
         event.preventDefault();
         dispatch({ type: "undo" });
@@ -445,11 +490,13 @@ function Editor() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [confirmRequest, deleteSelection, dialog, save, selection]);
+  }, [confirmRequest, deleteSelection, dialog, save, selection, viewOnly]);
 
   // -- view ---------------------------------------------------------------------------------
 
-  const status = unreachable
+  const status = viewOnly
+    ? { kind: issues.warnings ? "warning" : "ok", text: issues.warnings ? `Read only, ${issues.warnings} ${issues.warnings === 1 ? "note" : "notes"}` : "Read only" }
+    : unreachable
     ? { kind: "error", text: "Server unreachable" }
     : !analysis || checking
       ? { kind: "pending", text: "Validating…" }
@@ -474,25 +521,25 @@ function Editor() {
       <header className="toolbar">
         <div className="brand">
           <span className="brand-mark">SKaF</span>
-          <span className="brand-file mono" title={project ? `configs/${project}.yml` : "Not saved yet"}>
-            {project ? `${project}.yml` : "new lab"}
+          <span className="brand-file mono" title={viewOnly ? "Katharà lab folder, read only" : project ? `configs/${project}.yml` : "Not saved yet"}>
+            {viewOnly ? `${viewOnly.folder}/ (Katharà)` : project ? `${project}.yml` : "new lab"}
             {dirty && <span className="dirty" aria-label="unsaved changes">●</span>}
           </span>
         </div>
         <nav className="actions" aria-label="File">
           <button type="button" onClick={() => void newLab()}>New</button>
           <button type="button" onClick={() => void showOpen()}>Open</button>
-          <button type="button" onClick={save} title="Ctrl+S">Save</button>
-          <button type="button" onClick={() => setDialog({ kind: "save-as" })}>Save as</button>
+          <button type="button" disabled={!!viewOnly} onClick={save} title="Ctrl+S">Save</button>
+          <button type="button" disabled={!!viewOnly} onClick={() => setDialog({ kind: "save-as" })}>Save as</button>
         </nav>
         <nav className="actions" aria-label="Edit">
-          <button type="button" disabled={!history.past.length} onClick={() => dispatch({ type: "undo" })} title="Ctrl+Z">Undo</button>
-          <button type="button" disabled={!history.future.length} onClick={() => dispatch({ type: "redo" })} title="Ctrl+Y">Redo</button>
+          <button type="button" disabled={!!viewOnly || !history.past.length} onClick={() => dispatch({ type: "undo" })} title="Ctrl+Z">Undo</button>
+          <button type="button" disabled={!!viewOnly || !history.future.length} onClick={() => dispatch({ type: "redo" })} title="Ctrl+Y">Redo</button>
         </nav>
         <nav className="actions" aria-label="Lab">
-          <button type="button" onClick={() => void validateNow()}>Validate</button>
-          <button type="button" onClick={() => void exportYaml()}>Export YAML</button>
-          <button type="button" className="primary-button" disabled={!!busy} onClick={() => void generate()}>Generate lab</button>
+          <button type="button" disabled={!!viewOnly} onClick={() => void validateNow()}>Validate</button>
+          <button type="button" disabled={!!viewOnly} onClick={() => void exportYaml()}>Export YAML</button>
+          <button type="button" className="primary-button" disabled={!!busy || !!viewOnly} onClick={() => void generate()}>Generate lab</button>
         </nav>
         <button type="button" className={`status status-${status.kind}`} onClick={() => setDrawer("problems")}>
           {busy ?? status.text}
@@ -509,6 +556,7 @@ function Editor() {
             className="primary-button"
             onClick={() => {
               load(draft.doc, draft.project, draft.base, draft.saved);
+              setViewOnly(null);
               setDraft(null);
             }}
           >
@@ -527,7 +575,16 @@ function Editor() {
         </div>
       )}
 
-      <div className="workspace">
+      {viewOnly && (
+        <div className="readonly-banner" role="status">
+          <span>
+            Katharà lab <strong>{viewOnly.folder}</strong> – read only. Addresses come from the .startup files; routing is not shown.
+          </span>
+        </div>
+      )}
+
+      <div className={`workspace${viewOnly ? " is-readonly" : ""}`}>
+        {!viewOnly && (
         <aside className="palette" aria-label="Elements">
           {palette.map((item) => (
             <button
@@ -547,6 +604,7 @@ function Editor() {
             </button>
           ))}
         </aside>
+        )}
 
         <main className="canvas-column">
           <div className="canvas">
@@ -559,6 +617,7 @@ function Editor() {
               onMove={onMove}
               onConnect={onConnect}
               onAdd={onAdd}
+              readOnly={!!viewOnly}
             />
           </div>
           <ProblemsDrawer
@@ -572,7 +631,9 @@ function Editor() {
         </main>
 
         <aside className="inspector" aria-label="Properties">
-          <Inspector doc={doc} selection={selection} edit={edit} analysis={analysis} issues={issues} schema={schema} onSelect={setSelection} />
+          <fieldset className="inspector-fields" disabled={!!viewOnly}>
+            <Inspector doc={doc} selection={selection} edit={edit} analysis={analysis} issues={issues} schema={schema} onSelect={setSelection} />
+          </fieldset>
         </aside>
       </div>
 
@@ -593,6 +654,7 @@ function Editor() {
           workspace={dialog.workspace}
           current={project}
           onOpen={(name) => void openProject(name)}
+          onOpenFolder={(files) => void openFolder(files)}
           onClose={() => setDialog(null)}
         />
       )}

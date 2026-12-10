@@ -85,6 +85,8 @@ export const api = {
       base,
       overwrite,
     }),
+  viewKathara: (folder: string, files: Record<string, string>, paths: string[]) =>
+    call<{ document: LabDocument; notes: string[] }>("POST", "/api/kathara/view", { folder, files, paths }),
   generate: (document: LabDocument, project: string | null, overwrite = false) =>
     call<{ lab_dir: string; lab: string; revision: number; next: string[] }>("POST", "/api/generate", {
       document,

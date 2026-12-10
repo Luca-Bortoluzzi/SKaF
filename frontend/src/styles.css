@@ -212,11 +212,34 @@ code {
   margin-right: auto;
 }
 
+/* A Katharà folder shown read only (no palette, Inspector fields disabled). */
+.readonly-banner {
+  padding: 8px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.inspector-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
 .workspace {
   flex: 1;
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr) 360px;
   min-height: 0;
+}
+
+.workspace.is-readonly {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.workspace.is-readonly .socket-new,
+.workspace.is-readonly .lan-plug {
+  display: none;
 }
 
 /* -- palette -------------------------------------------------------------- */
@@ -1244,6 +1267,10 @@ p.problem-error {
   .workspace {
     grid-template-columns: 64px minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) minmax(0, 45%);
+  }
+
+  .workspace.is-readonly {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .inspector {

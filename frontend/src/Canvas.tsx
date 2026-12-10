@@ -431,10 +431,11 @@ interface CanvasProps {
   onSelect: (selection: Selection) => void;
   onMove: (moved: { id: string; kind: "node" | "network"; position: Point }[]) => void;
   onConnect: (a: Endpoint, b: Endpoint) => void;
+  readOnly?: boolean; // a Katharà folder: nodes move, nothing is cabled or added
   onAdd: (kind: "host" | "router" | "switch" | "lan", at: Point) => void;
 }
 
-export function Canvas({ doc, analysis, issues, selection, onSelect, onMove, onConnect, onAdd }: CanvasProps) {
+export function Canvas({ doc, analysis, issues, selection, onSelect, onMove, onConnect, onAdd, readOnly = false }: CanvasProps) {
   const flow = useReactFlow();
   const [nodes, setNodes] = useState<FlowNode[]>([]);
 
@@ -517,13 +518,14 @@ export function Canvas({ doc, analysis, issues, selection, onSelect, onMove, onC
       onNodeDragStop={(_, __, dragged) =>
         onMove(dragged.map((node) => ({ id: node.id, kind: node.type === "lan" ? "network" : "node", position: node.position })))
       }
-      onConnect={handleConnect}
-      onConnectEnd={handleConnectEnd}
-      onDragOver={(event) => {
+      nodesConnectable={!readOnly}
+      onConnect={readOnly ? undefined : handleConnect}
+      onConnectEnd={readOnly ? undefined : handleConnectEnd}
+      onDragOver={readOnly ? undefined : (event) => {
         event.preventDefault();
         event.dataTransfer.dropEffect = "copy";
       }}
-      onDrop={onDrop}
+      onDrop={readOnly ? undefined : onDrop}
       connectionMode={ConnectionMode.Loose}
       connectionRadius={28}
       connectionLineStyle={{ stroke: "var(--cable)", strokeWidth: 2, strokeDasharray: "6 4" }}

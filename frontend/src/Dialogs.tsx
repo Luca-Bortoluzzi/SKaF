@@ -67,15 +67,48 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
   );
 }
 
-export function OpenDialog({ projects, workspace, current, onOpen, onClose }: {
+export function OpenDialog({ projects, workspace, current, onOpen, onOpenFolder, onClose }: {
   projects: ProjectEntry[] | null;
   workspace: string;
   current: string | null;
   onOpen: (name: string) => void;
+  onOpenFolder: (files: FileList) => void;
   onClose: () => void;
 }) {
+  const picker = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    // React has no prop for webkitdirectory: set it on the element.
+    if (picker.current) picker.current.webkitdirectory = true;
+  }, []);
   return (
-    <Modal title="Open a lab" onClose={onClose}>
+    <Modal
+      title="Open a lab"
+      onClose={onClose}
+      actions={
+        <>
+          <input
+            ref={picker}
+            type="file"
+            multiple
+            hidden
+            aria-hidden="true"
+            tabIndex={-1}
+            onChange={(event) => {
+              const files = event.target.files;
+              if (files && files.length) onOpenFolder(files);
+              event.target.value = "";
+            }}
+          />
+          <button
+            type="button"
+            title="Show any Katharà lab folder (with a lab.conf), read only"
+            onClick={() => picker.current?.click()}
+          >
+            Open Katharà folder…
+          </button>
+        </>
+      }
+    >
       <p className="dialog-note mono">{workspace}</p>
       {projects === null && <p>Reading folder…</p>}
       {projects?.length === 0 && <p>No .yml files in this folder: create a new lab and save it.</p>}
